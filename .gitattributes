@@ -1,0 +1,2 @@
+# Windows' command prompt needs CRLF line endings: never convert this file
+*.bat -text
