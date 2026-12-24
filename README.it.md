@@ -12,7 +12,7 @@ Il programma fotografa il tuo vero desktop e lo rovina dal vivo. La tastiera non
 
 ## Come si usa
 
-1. Scarica [fake-broken-screen.bat](../../releases/latest/download/fake-broken-screen.bat) e mettilo dove tuo figlio non lo trova.
+1. Apri [fake-broken-screen.bat](fake-broken-screen.bat) e premi il pulsante di download in alto a destra (**Download raw file**). Mettilo dove tuo figlio non lo trova.
 2. Fai doppio clic. Se Windows avvisa che l'autore è sconosciuto, scegli **Ulteriori informazioni** e poi **Esegui comunque**.
 3. Scegli la lingua: inglese, italiano, spagnolo, francese, tedesco o portoghese.
 4. Scegli cosa fare:

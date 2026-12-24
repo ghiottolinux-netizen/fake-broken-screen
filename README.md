@@ -12,7 +12,7 @@ It takes a picture of your real desktop and breaks it live. The keyboard stops a
 
 ## Use it
 
-1. Download [fake-broken-screen.bat](../../releases/latest/download/fake-broken-screen.bat) and keep it where your child will not find it.
+1. Open [fake-broken-screen.bat](fake-broken-screen.bat) and click the download button at the top right of the file (**Download raw file**). Keep it where your child will not find it.
 2. Double-click it. If Windows says the publisher is unknown, choose **More info**, then **Run anyway**.
 3. Choose your language: English, Italian, Spanish, French, German or Portuguese.
 4. Choose what to do:
