@@ -91,7 +91,7 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
         }
     }
 
-    // ---- the four corners, clockwise from the top left, at most two seconds apart
+    // ---- the four corners, clockwise from the top left, at most three seconds apart
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -107,7 +107,7 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
             bottom && left -> 3
             else -> -1
         }
-        if (event.eventTime - lastTap > 2000) corner = 0
+        if (event.eventTime - lastTap > 3000) corner = 0
         lastTap = event.eventTime
         corner = if (here == corner) corner + 1 else if (here == 0) 1 else 0
         if (corner == 4) post(repaired)

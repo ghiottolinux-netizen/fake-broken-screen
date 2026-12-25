@@ -26,5 +26,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    // Files of the Kotlin library that only other developers would need.
+    packaging { resources.excludes += setOf("kotlin/**", "kotlin-tooling-metadata.json") }
     dependenciesInfo { includeInApk = false; includeInBundle = false }
 }

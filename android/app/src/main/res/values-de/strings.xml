@@ -14,6 +14,6 @@
     <string name="go_on">Weiter</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="exit_title">Notausgang</string>
-    <string name="exit_text">Wischen Sie zweimal vom oberen Bildschirmrand nach unten, öffnen Sie die Benachrichtigung FBS und tippen Sie auf Ausschalten. Oder halten Sie die Ein-/Aus-Taste gedrückt und starten Sie das Telefon im abgesicherten Modus neu.</string>
+    <string name="exit_text">Wischen Sie zweimal hintereinander vom oberen Bildschirmrand nach unten, öffnen Sie die Benachrichtigung FBS und tippen Sie auf Ausschalten. Oder halten Sie die Ein-/Aus-Taste gedrückt und starten Sie das Telefon im abgesicherten Modus neu.</string>
     <string name="care">Sagen Sie Ihrem Kind sofort, dass es nicht schuld ist. Nicht bei Menschen mit fotosensibler Epilepsie verwenden.</string>
 </resources>
