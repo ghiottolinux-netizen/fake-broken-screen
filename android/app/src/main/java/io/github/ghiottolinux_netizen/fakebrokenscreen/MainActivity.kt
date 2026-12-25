@@ -55,9 +55,18 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        val action = pending
-        pending = null
-        if (action != null && SystemSettings.canDrawOverlays(this)) act(action) else refresh()
+        refresh()
+        goOn(5)
+    }
+
+    // Back from the permission page. Android 8 takes a moment to notice that it has been given.
+    private fun goOn(attempts: Int) {
+        val action = pending ?: return
+        if (SystemSettings.canDrawOverlays(this)) {
+            pending = null
+            act(action)
+        } else if (attempts > 0) window.decorView.postDelayed({ goOn(attempts - 1) }, 500)
+        else pending = null
     }
 
     private fun act(action: String) {

@@ -15,5 +15,5 @@
     <string name="not_now">Pas maintenant</string>
     <string name="exit_title">Sortie de secours</string>
     <string name="exit_text">Balayez vers le bas depuis le haut de l\'écran et, quand l\'heure apparaît, balayez de nouveau. Ouvrez ensuite la notification appelée FBS et touchez Désactiver. Ou maintenez le bouton d\'alimentation enfoncé et redémarrez le téléphone en mode sans échec.</string>
-    <string name="care">Dites tout de suite à votre enfant que ce n\'est pas sa faute. Ne l\'utilisez pas avec une personne atteinte d\'épilepsie photosensible, ni sur un téléphone qui peut servir à demander de l\'aide : tant que l\'écran est en panne, seul l\'appel d\'urgence de l\'écran de verrouillage fonctionne.</string>
+    <string name="care">Dites tout de suite à votre enfant que ce n\'est pas sa faute. Ne l\'utilisez pas avec une personne atteinte d\'épilepsie photosensible, ni sur un téléphone qui peut servir à demander de l\'aide : tant que l\'écran est en panne, on peut seulement répondre aux appels et passer un appel d\'urgence depuis l\'écran de verrouillage.</string>
 </resources>

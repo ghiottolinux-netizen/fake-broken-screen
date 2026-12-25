@@ -15,5 +15,5 @@
     <string name="not_now">Agora não</string>
     <string name="exit_title">Saída de emergência</string>
     <string name="exit_text">Deslize para baixo a partir do topo da tela e, quando o relógio aparecer, deslize de novo. Depois abra a notificação chamada FBS e toque em Desativar. Ou segure o botão de energia e reinicie o celular em modo de segurança.</string>
-    <string name="care">Diga logo ao seu filho que a culpa não é dele. Não use com quem tem epilepsia fotossensível, nem em um celular que possa ser necessário para pedir ajuda: enquanto a tela está quebrada, só funciona a chamada de emergência da tela de bloqueio.</string>
+    <string name="care">Diga logo ao seu filho que a culpa não é dele. Não use com quem tem epilepsia fotossensível, nem em um celular que possa ser necessário para pedir ajuda: enquanto a tela está quebrada, só é possível atender chamadas e fazer chamadas de emergência pela tela de bloqueio.</string>
 </resources>
