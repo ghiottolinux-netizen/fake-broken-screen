@@ -34,7 +34,7 @@ jobs:
     needs: build
     strategy:
       fail-fast: false
-      matrix: { api: "${{ fromJSON(contains(github.event.head_commit.message, '[quick]') && '[\"26\", \"29\", \"33\", \"37.0\"]' || '[\"26\", \"29\", \"33\", \"35\", \"37.0\"]') }}" }
+      matrix: { api: "${{ fromJSON(contains(github.event.head_commit.message, '[quick]') && '[\"29\", \"35\", \"37.0\"]' || '[\"26\", \"29\", \"33\", \"35\", \"37.0\"]') }}" }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
