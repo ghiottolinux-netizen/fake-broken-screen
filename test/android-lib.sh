@@ -24,7 +24,7 @@ else: print("ASSENTE")
 PY
 }
 tocca(){ local p i; for i in $(seq 1 ${2:-3}); do p=$(punto "$1"); [ "$p" != ASSENTE ] && break; sleep 1; done; echo "   tocco $1: $p"; [ "$p" != ASSENTE ] && adb shell input tap $p; }
-guasto(){ adb shell dumpsys window windows | tr -d '\r' | awk -v p="$PKG" '/Window #/{w=index($0,p"}")>0} w&&/ty=APPLICATION_OVERLAY/{n++} END{print n+0}'; }
+guasto(){ adb shell dumpsys window windows | tr -d '\r' | awk -v p="$PKG" '/Window #/{w=index($0,p"}")>0} w&&/ty=(APPLICATION_OVERLAY|2038)/{n++} END{print n+0}'; }
 atteso(){ local g i; for i in $(seq 1 ${3:-1}); do g=$(guasto); [ "$g" = "$1" ] && break; sleep 1; done; [ "$g" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $g)"; }   # atteso <0|1> <che cosa> [secondi di pazienza]
 servizio(){ local s=$(adb shell dumpsys activity services $PKG | grep -c "isForeground=true"); [ "$s" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $s)"; }
 angoli(){ adb shell "input tap 120 330; input tap 960 330; input tap 960 2150; input tap 120 2150"; sleep 1; }
