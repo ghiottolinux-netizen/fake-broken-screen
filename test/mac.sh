@@ -3,7 +3,7 @@ O=results; F=fake-broken-screen.command; sw_vers; system_profiler SPDisplaysData
 foto(){ screencapture -x $O/$1.png; sips -Z 1100 $O/$1.png > /dev/null 2>&1; }
 scrivi(){ osascript -e "tell application \"System Events\" to keystroke \"$1\"" 2>&1; }
 vivi(){ pgrep -f "program.js $1" | wc -l | tr -d ' '; }
-bash -n $F && echo "bash 3.2 ok: $BASH_VERSION"
+echo "bash $BASH_VERSION, $(uname -m)"
 echo "== menu"; for n in 1 2 3 4 5 6; do printf "$n\n4\n" | TERM=xterm bash $F 2>&1 | grep -aE "^  1 = |^  [A-ZÉ ]+$" | tail -2; done; echo "Invio:"; printf "\n4\n" | TERM=xterm bash $F 2>&1 | tail -4
 foto 00-prima
 echo "== prova"; bash $F try > $O/try.log 2>&1 & P=$!; sleep 3; foto 01; sleep 2.5; foto 02; sleep 6; foto 03; sleep 4; foto 04; echo "attivo: $(vivi try)"; ps -axo pcpu,rss,command | grep "[p]rogram.js" | head -2

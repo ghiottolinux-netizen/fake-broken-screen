@@ -694,10 +694,11 @@ ObjC.registerSubclass({
   name: 'FBSWindow',
   superclass: 'NSWindow',
   methods: {
-    'canBecomeKeyWindow': { types: ['bool', []], implementation: () => true },
-    'canBecomeMainWindow': { types: ['bool', []], implementation: () => true },
-    'keyDown:': { types: ['void', ['id']], implementation: e => { safely(() => director.key(e)); } },
-    'performKeyEquivalent:': { types: ['bool', ['id']], implementation: e => { safely(() => director.key(e)); return true; } }
+    // Methods that NSWindow already has: macOS knows their types.
+    'canBecomeKeyWindow': () => true,
+    'canBecomeMainWindow': () => true,
+    'keyDown:': e => { safely(() => director.key(e)); },
+    'performKeyEquivalent:': e => { safely(() => director.key(e)); return true; }
   }
 });
 
