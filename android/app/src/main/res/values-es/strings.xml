@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Pantalla averiada</string>
+    <string name="lead">Hace que este teléfono parezca roto cada vez que se desbloquea, hasta que tocas las cuatro esquinas.</string>
+    <string name="back_title">Para recuperar la pantalla</string>
+    <string name="back_text">Toca las cuatro esquinas en orden, en el sentido de las agujas del reloj desde arriba a la izquierda. Tienes unos segundos.</string>
+    <string name="try_it">Probar durante 30 segundos</string>
+    <string name="turn_on">Activar</string>
+    <string name="turn_off">Desactivar</string>
+    <string name="state_on">Está activado: la pantalla se avería unos segundos después de cada desbloqueo. Para verlo ahora, bloquea el teléfono y desbloquéalo.</string>
+    <string name="state_off">Está desactivado.</string>
+    <string name="permission_title">Hace falta un permiso</string>
+    <string name="permission_text">Para cubrir la pantalla, esta app debe poder mostrarse sobre otras apps. En la página siguiente busca esta app y actívala.\n\nSi Android dice que el ajuste está restringido, abre la página Información de la aplicación de esta app, toca los tres puntos de arriba a la derecha y elige Permitir ajustes restringidos.</string>
+    <string name="go_on">Continuar</string>
+    <string name="not_now">Ahora no</string>
+    <string name="exit_title">Salida de emergencia</string>
+    <string name="exit_text">Desliza hacia abajo desde el borde superior de la pantalla y toca Desactivar en la notificación llamada FBS. O mantén pulsado el botón de encendido y reinicia el teléfono en modo seguro.</string>
+    <string name="care">Dile enseguida a tu hijo que no es culpa suya. No lo uses con nadie que tenga epilepsia fotosensible.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:fitsSystemWindows="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+
+        <Spinner android:id="@+id/language" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="end" android:background="@drawable/card" android:minWidth="140dp" android:padding="1dp" android:popupBackground="@drawable/card" />
+
+        <TextView android:id="@+id/title" style="@style/Heading" android:layout_marginTop="16dp" android:text="@string/title" android:textSize="32sp" />
+        <TextView style="@style/Body" android:layout_marginBottom="22dp" android:text="@string/lead" android:textSize="18sp" />
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Heading" android:text="@string/back_title" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="18dp"
+                    android:importantForAccessibility="no" android:src="@drawable/corners" />
+                <TextView style="@style/Body" android:text="@string/back_text" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <Button android:id="@+id/try_it" style="@style/Action" android:background="@drawable/button_go" android:text="@string/try_it" android:textColor="@color/on_go" />
+            <Button android:id="@+id/turn" style="@style/Action" android:layout_marginTop="12dp" android:background="@drawable/button_plain" android:textColor="@color/text" />
+            <TextView android:id="@+id/state" style="@style/Body" android:layout_marginTop="14dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Heading" android:text="@string/exit_title" />
+            <TextView style="@style/Body" android:text="@string/exit_text" />
+        </LinearLayout>
+
+        <TextView style="@style/Body" android:text="@string/care" android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>

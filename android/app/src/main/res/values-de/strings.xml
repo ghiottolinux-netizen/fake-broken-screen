@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Kaputter Bildschirm</string>
+    <string name="lead">Lässt dieses Telefon nach jedem Entsperren kaputt aussehen, bis Sie die vier Ecken antippen.</string>
+    <string name="back_title">Bildschirm zurückholen</string>
+    <string name="back_text">Tippen Sie die vier Ecken der Reihe nach an, im Uhrzeigersinn ab oben links. Sie haben ein paar Sekunden Zeit.</string>
+    <string name="try_it">30 Sekunden testen</string>
+    <string name="turn_on">Einschalten</string>
+    <string name="turn_off">Ausschalten</string>
+    <string name="state_on">Eingeschaltet: Der Bildschirm geht wenige Sekunden nach jedem Entsperren kaputt. Sofort ansehen: Telefon sperren und wieder entsperren.</string>
+    <string name="state_off">Ausgeschaltet.</string>
+    <string name="permission_title">Eine Berechtigung ist nötig</string>
+    <string name="permission_text">Um den Bildschirm zu verdecken, muss diese App über anderen Apps eingeblendet werden dürfen. Suchen Sie auf der nächsten Seite diese App und schalten Sie sie ein.\n\nWenn Android meldet, dass die Einstellung eingeschränkt ist, öffnen Sie die App-Info dieser App, tippen Sie oben rechts auf die drei Punkte und wählen Sie Eingeschränkte Einstellungen zulassen.</string>
+    <string name="go_on">Weiter</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="exit_title">Notausgang</string>
+    <string name="exit_text">Wischen Sie vom oberen Bildschirmrand nach unten und tippen Sie in der Benachrichtigung FBS auf Ausschalten. Oder halten Sie die Ein-/Aus-Taste gedrückt und starten Sie das Telefon im abgesicherten Modus neu.</string>
+    <string name="care">Sagen Sie Ihrem Kind sofort, dass es nicht schuld ist. Nicht bei Menschen mit fotosensibler Epilepsie verwenden.</string>
+</resources>

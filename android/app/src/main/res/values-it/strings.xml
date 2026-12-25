@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Schermo guasto</string>
+    <string name="lead">Fa sembrare rotto questo telefono ogni volta che viene sbloccato, finché non tocchi i quattro angoli.</string>
+    <string name="back_title">Per far tornare normale lo schermo</string>
+    <string name="back_text">Tocca i quattro angoli in ordine, in senso orario da quello in alto a sinistra. Hai qualche secondo.</string>
+    <string name="try_it">Prova per 30 secondi</string>
+    <string name="turn_on">Attiva</string>
+    <string name="turn_off">Disattiva</string>
+    <string name="state_on">È attivo: lo schermo si guasta qualche secondo dopo ogni sblocco. Per vederlo subito, blocca il telefono e sbloccalo.</string>
+    <string name="state_off">Non è attivo.</string>
+    <string name="permission_title">Serve un permesso</string>
+    <string name="permission_text">Per coprire lo schermo, questa app deve potersi mostrare sopra le altre. Nella prossima pagina trova questa app e attivala.\n\nSe Android dice che l\'impostazione è limitata, apri la pagina Informazioni app di questa app, tocca i tre puntini in alto a destra e scegli Consenti impostazioni limitate.</string>
+    <string name="go_on">Continua</string>
+    <string name="not_now">Non ora</string>
+    <string name="exit_title">Uscita di emergenza</string>
+    <string name="exit_text">Scorri verso il basso dal bordo superiore dello schermo e tocca Disattiva nella notifica chiamata FBS. Oppure tieni premuto il tasto di accensione e riavvia il telefono in modalità provvisoria.</string>
+    <string name="care">Di\' subito a tuo figlio che non è colpa sua. Non usarlo con chi soffre di epilessia fotosensibile.</string>
+</resources>

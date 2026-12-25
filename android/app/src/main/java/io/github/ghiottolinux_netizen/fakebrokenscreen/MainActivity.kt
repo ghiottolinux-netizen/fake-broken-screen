@@ -1,0 +1,92 @@
+package io.github.ghiottolinux_netizen.fakebrokenscreen
+
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.Spinner
+import android.widget.TextView
+import android.provider.Settings as SystemSettings
+
+class MainActivity : Activity() {
+    private lateinit var settings: Settings
+    private var pending: String? = null         // what to do once the permission has been given
+
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Settings.localized(base))
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        settings = Settings(this)
+        pending = state?.getString("pending")
+        setContentView(R.layout.main)
+
+        val codes = Settings.LANGUAGES.keys.toList()
+        findViewById<Spinner>(R.id.language).apply {
+            adapter = ArrayAdapter(context, R.layout.language, Settings.LANGUAGES.values.toList())
+            setSelection(codes.indexOf(settings.language))
+            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    if (codes[position] != settings.language) {
+                        settings.language = codes[position]
+                        recreate()
+                    }
+                }
+                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+            }
+        }
+        findViewById<View>(R.id.try_it).setOnClickListener { act(GlitchService.TRY) }
+        findViewById<View>(R.id.turn).setOnClickListener { act(if (settings.on) GlitchService.OFF else GlitchService.WAIT) }
+    }
+
+    override fun onSaveInstanceState(state: Bundle) {
+        super.onSaveInstanceState(state)
+        state.putString("pending", pending)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val action = pending
+        pending = null
+        if (action != null && SystemSettings.canDrawOverlays(this)) act(action) else refresh()
+    }
+
+    private fun act(action: String) {
+        if (action != GlitchService.OFF && !SystemSettings.canDrawOverlays(this)) {
+            askForPermission(action)
+            return
+        }
+        // Without this permission everything works, but the notification with "Turn off" is hidden.
+        if (action == GlitchService.WAIT && Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
+        if (action != GlitchService.TRY) settings.on = action == GlitchService.WAIT
+        GlitchService.send(this, action)
+        refresh()
+    }
+
+    private fun askForPermission(action: String) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.permission_title)
+            .setMessage(R.string.permission_text)
+            .setNegativeButton(R.string.not_now, null)
+            .setPositiveButton(R.string.go_on) { _, _ ->
+                pending = action
+                startActivity(Intent(SystemSettings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+            }
+            .show()
+    }
+
+    private fun refresh() {
+        findViewById<TextView>(R.id.state).setText(if (settings.on) R.string.state_on else R.string.state_off)
+        findViewById<Button>(R.id.turn).setText(if (settings.on) R.string.turn_off else R.string.turn_on)
+    }
+}
