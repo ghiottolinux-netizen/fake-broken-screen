@@ -13,6 +13,7 @@ import android.graphics.Rect
 import android.graphics.Shader
 import android.os.Build
 import android.os.SystemClock
+import android.provider.Settings.Secure
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -67,6 +68,11 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
     private var corner = 0
     private var lastTap = 0L
 
+    // Android explains full screen the first time an app uses it. Before Android 10 that message and
+    // this window would keep pushing each other away, and the taps on the corners would get lost.
+    private val barsCanHide = Build.VERSION.SDK_INT >= 29 ||
+        Secure.getString(context.contentResolver, "immersive_mode_confirmations") == "confirmed"
+
     init {
         isFocusable = true
         isFocusableInTouchMode = true
@@ -81,6 +87,7 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
 
     /** No clock, no buttons. Swiping from the top still brings them back for a moment. */
     private fun hideBars() {
+        if (!barsCanHide) return
         if (Build.VERSION.SDK_INT >= 30) windowInsetsController?.run {
             systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             hide(WindowInsets.Type.systemBars())
@@ -114,8 +121,11 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
         return true
     }
 
-    // The back button and the volume keys do nothing.
-    override fun dispatchKeyEvent(event: KeyEvent) = true
+    /** The buttons do nothing, but holding volume down for five seconds is the emergency exit. */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN && event.eventTime - event.downTime > 5000) post(repaired)
+        return true
+    }
 
     // ---- timeline: 0-2 s normal, then lines and patches, black at 6 s, then full failure
 

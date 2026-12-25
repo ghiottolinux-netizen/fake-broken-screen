@@ -14,6 +14,6 @@
     <string name="go_on">Continua</string>
     <string name="not_now">Non ora</string>
     <string name="exit_title">Uscita di emergenza</string>
-    <string name="exit_text">Scorri verso il basso dal bordo superiore dello schermo e, quando compare l\'orologio, scorri di nuovo. Poi apri la notifica chiamata FBS e tocca Disattiva. Oppure tieni premuto il tasto di accensione e riavvia il telefono in modalità provvisoria.</string>
+    <string name="exit_text">Tieni premuto per cinque secondi il tasto che abbassa il volume. Oppure apri la notifica chiamata FBS e tocca Disattiva. Oppure riavvia il telefono in modalità provvisoria, dove questa app non funziona.</string>
     <string name="care">Di\' subito a tuo figlio che non è colpa sua. Non usarlo con chi soffre di epilessia fotosensibile, né su un telefono che può servire per chiedere aiuto: mentre lo schermo è guasto si può solo rispondere alle chiamate e fare quelle di emergenza dalla schermata di blocco.</string>
 </resources>

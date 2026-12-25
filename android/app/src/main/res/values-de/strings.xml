@@ -14,6 +14,6 @@
     <string name="go_on">Weiter</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="exit_title">Notausgang</string>
-    <string name="exit_text">Wischen Sie vom oberen Bildschirmrand nach unten und, sobald die Uhr erscheint, noch einmal. Öffnen Sie dann die Benachrichtigung FBS und tippen Sie auf Ausschalten. Oder halten Sie die Ein-/Aus-Taste gedrückt und starten Sie das Telefon im abgesicherten Modus neu.</string>
+    <string name="exit_text">Halten Sie die Leiser-Taste fünf Sekunden lang gedrückt. Oder öffnen Sie die Benachrichtigung FBS und tippen Sie auf Ausschalten. Oder starten Sie das Telefon im abgesicherten Modus neu, dort läuft diese App nicht.</string>
     <string name="care">Sagen Sie Ihrem Kind sofort, dass es nicht schuld ist. Nicht bei Menschen mit fotosensibler Epilepsie verwenden und nicht auf einem Telefon, das für einen Hilferuf gebraucht werden könnte: Solange der Bildschirm kaputt ist, kann man nur Anrufe annehmen und vom Sperrbildschirm aus den Notruf wählen.</string>
 </resources>
