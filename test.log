@@ -1,0 +1,60 @@
+system-images;android-35-ext15;google_apis;x86_64 system-images;android-35;google_apis;x86_64 system-images;android-36-ext18;google_apis;x86_64 system-images;android-36-ext19;google_apis;x86_64 system-images;android-36.1;google_apis;x86_64 system-images;android-36;google_apis;x86_64 system-images;android-37.0;google_apis;x86_64 system-images;android-37.2;google_apis;x86_64 
+avd 0
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Android 16
+All files should be loaded. Notifying the device.
+Install command complete in 973 ms
+== schermata
+   tocco language: 843 247
+   tocco Italiano: 843 370
+== prima prova: chiede il permesso
+   tocco try_it: 540 1399
+   tocco Continua: 857 1551
+   tocco Fake Broken Screen: 427 963
+   tocco Allow display over other apps: 418 1142
+   indietro: 3
+OK   dato il permesso, la prova parte da sola
+   tocco Got it: 926 627
+OK   i quattro angoli la chiudono
+== seconda prova
+   tocco try_it: 540 1399
+OK   attiva
+OK   angoli nell'ordine sbagliato: resta
+OK   tasti e gesti: resta
+OK   dopo 30 secondi finisce da sola
+OK   e il servizio si spegne
+== attiva
+   tocco turn: 540 1573
+   tocco Allow: 540 1312
+OK   servizio in attesa
+OK   schermo ancora normale
+Pin set to '1234'
+OK   acceso ma bloccato: niente
+OK   appena sbloccato: normale
+OK   qualche secondo dopo lo sblocco: guasto
+OK   bloccato e sbloccato di nuovo: ancora guasto
+OK   quattro angoli: normale
+OK   resta normale fino al prossimo sblocco
+OK   ma il servizio aspetta ancora
+== uscita di emergenza dalla notifica
+OK   guasto
+   tocco Disattiva: ASSENTE
+   tocco FBS: ASSENTE
+   tocco Disattiva: ASSENTE
+NO   la notifica lo spegne (atteso 0, trovato 1)
+NO   servizio spento (atteso 0, trovato 1)
+== riavvio
+   tocco turn: ASSENTE
+OK   attivo
+OK   riavviato e bloccato: niente
+OK   dopo il primo sblocco: guasto
+OK   quattro angoli: normale
+== disattiva
+   tocco turn: 540 1573
+OK   servizio spento
+OK   dopo lo sblocco: normale
+== errori
+(niente = pulito)
+OK: killing emulator, bye bye
+OK
