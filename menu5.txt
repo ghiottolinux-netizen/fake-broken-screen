@@ -1,0 +1,23 @@
+[3J[H[2J
+  FAKE BROKEN SCREEN 1.0
+
+  1 = English
+  2 = Italiano
+  3 = Español
+  4 = Français
+  5 = Deutsch
+  6 = Português
+
+  1-6, Enter = English: [3J[H[2J
+  KAPUTTER BILDSCHIRM
+
+  1 = Testen        dauert 45 Sekunden und endet dann von selbst
+  2 = Einschalten   der Bildschirm geht bei jeder Anmeldung und Entsperrung kaputt
+  3 = Ausschalten   beendet und entfernt alles
+  4 = Beenden
+  5 = Sprache
+
+  Um den Bildschirm zurückzuholen, tippen Sie (auch ohne die Buchstaben zu sehen):  repariere
+  Notausgang: Cmd und Wahltaste drei Sekunden lang gedrückt halten.
+
+  Nummer, dann Eingabetaste: 

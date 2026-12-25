@@ -1,0 +1,58 @@
+-rw-r--r--@ 1 runner  staff  30589 Dec 25 01:18 /Users/runner/Downloads/fake-broken-screen.command
+	com.apple.quarantine	   21 
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+bash 3.2.57(1)-release, arm64
+== prova
+attivo: 1
+  4.7 135232 osascript -l JavaScript /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.Q3uDtOL2Iq/program.js try
+== parola
+dopo parola sbagliata: 1
+dopo la parola: 0
+codice 0
+== uscita di emergenza
+attivo: 1
+tasti tenuti troppo poco: 1
+tasti tenuti tre secondi: 0
+codice 0
+== altri tasti, clic, e fine da sola
+attivo: 1
+codice 0
+durata 46 s
+== solo lo sfondo (senza permesso di registrare lo schermo)
+2
+codice 0
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+== attiva
+codice 0
+	state = running
+	pid = 2863
+	last exit code = (never exited)
+	pid-local endpoints = {
+		state = active
+		state = active
+	job state = running
+in attesa: 1
+total 48
+drwxr-xr-x   3 runner  staff     96 Dec 25 01:19 .
+drwx------+ 31 runner  staff    992 Dec 25 01:19 ..
+-rw-r--r--   1 runner  staff  20868 Dec 25 01:19 program.js
+ancora in attesa: 1
+== all'accesso
+== lasciato acceso
+  6.5 140240   00:48 /usr/bin/osascript -l JavaScript /Users
+  3.4 140208   01:18 /usr/bin/osascript -l JavaScript /Users
+  5.4 140224   01:48 /usr/bin/osascript -l JavaScript /Users
+ancora in attesa: 1
+  1.2 146016 /usr/bin/osascript -l JavaScript /Users/runner/
+== video
+-rw-------  1 runner  staff  27538852 Dec 25 01:22 /tmp/v.mov
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+avconvert completed with error:0.
+
+ancora in attesa: 1
+== attiva due volte dal menu, poi disattiva
+in attesa: 1
+processi: 0
+(niente = pulito)

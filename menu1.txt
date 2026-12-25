@@ -1,0 +1,23 @@
+[3J[H[2J
+  FAKE BROKEN SCREEN 1.0
+
+  1 = English
+  2 = Italiano
+  3 = Español
+  4 = Français
+  5 = Deutsch
+  6 = Português
+
+  1-6, Enter = English: [3J[H[2J
+  FAKE BROKEN SCREEN
+
+  1 = Try it        lasts 45 seconds, then ends by itself
+  2 = Turn on       the screen breaks every time you log in or unlock it
+  3 = Turn off      stops it and removes everything
+  4 = Exit
+  5 = Language
+
+  To bring the screen back, type (even if you cannot see the letters):  repair
+  Emergency exit: hold down Cmd and Option for three seconds.
+
+  Number, then Enter: 
