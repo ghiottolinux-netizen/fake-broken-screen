@@ -1,2 +1,8 @@
 # Windows' command prompt needs CRLF line endings: never convert this file
 *.bat -text
+# ...and these need LF
+*.command text eol=lf
+*.py text eol=lf
+gradlew text eol=lf
+*.apk binary
+*.jar binary

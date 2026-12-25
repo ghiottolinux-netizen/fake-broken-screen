@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name" translatable="false">FBS</string>
+    <string name="title">Fake Broken Screen</string>
+    <string name="lead">Makes this phone look broken every time it is unlocked, until you tap the four corners.</string>
+    <string name="back_title">To bring the screen back</string>
+    <string name="back_text">Tap the four corners in order, clockwise from the top left. You have a few seconds.</string>
+    <string name="try_it">Try it for 30 seconds</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="state_on">It is on: the screen breaks a few seconds after every unlock. To see it now, lock the phone and unlock it.</string>
+    <string name="state_off">It is off.</string>
+    <string name="permission_title">One permission is needed</string>
+    <string name="permission_text">To cover the screen, this app must be allowed to display over other apps. On the next page find FBS, switch it on and come back here.\n\nIf Android says that the setting is restricted, open the App info page of this app, tap the three dots at the top right and choose Allow restricted settings.</string>
+    <string name="go_on">Continue</string>
+    <string name="not_now">Not now</string>
+    <string name="exit_title">Emergency exit</string>
+    <string name="exit_text">Hold down the volume down button for five seconds. Or open the notification called FBS and tap Turn off. Or restart the phone in safe mode, where this app does not run.</string>
+    <string name="care">Tell your child straight away that it is not their fault. Do not use it with anyone who has photosensitive epilepsy, or on a phone needed to call for help: while the screen is broken, it can only answer calls and make emergency calls from the lock screen.</string>
+</resources>

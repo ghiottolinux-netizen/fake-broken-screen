@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Tela quebrada</string>
+    <string name="lead">Faz este celular parecer quebrado toda vez que é desbloqueado, até você tocar nos quatro cantos.</string>
+    <string name="back_title">Para a tela voltar ao normal</string>
+    <string name="back_text">Toque nos quatro cantos em ordem, no sentido horário a partir do canto superior esquerdo. Você tem alguns segundos.</string>
+    <string name="try_it">Testar por 30 segundos</string>
+    <string name="turn_on">Ativar</string>
+    <string name="turn_off">Desativar</string>
+    <string name="state_on">Está ativado: a tela quebra alguns segundos depois de cada desbloqueio. Para ver agora, bloqueie o celular e desbloqueie.</string>
+    <string name="state_off">Está desativado.</string>
+    <string name="permission_title">É preciso uma permissão</string>
+    <string name="permission_text">Para cobrir a tela, este app precisa poder aparecer sobre outros apps. Na próxima página encontre FBS, ative-o e volte aqui.\n\nSe o Android disser que a configuração é restrita, abra a página Informações do app deste app, toque nos três pontos no canto superior direito e escolha Permitir configurações restritas.</string>
+    <string name="go_on">Continuar</string>
+    <string name="not_now">Agora não</string>
+    <string name="exit_title">Saída de emergência</string>
+    <string name="exit_text">Segure por cinco segundos o botão de diminuir o volume. Ou abra a notificação chamada FBS e toque em Desativar. Ou reinicie o celular em modo de segurança, onde este app não funciona.</string>
+    <string name="care">Diga logo ao seu filho que a culpa não é dele. Não use com quem tem epilepsia fotossensível, nem em um celular que possa ser necessário para pedir ajuda: enquanto a tela está quebrada, só é possível atender chamadas e fazer chamadas de emergência pela tela de bloqueio.</string>
+</resources>

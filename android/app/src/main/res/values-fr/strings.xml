@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title">Écran en panne</string>
+    <string name="lead">Fait croire que ce téléphone est cassé à chaque déverrouillage, jusqu\'à ce que vous touchiez les quatre coins.</string>
+    <string name="back_title">Pour rétablir l\'écran</string>
+    <string name="back_text">Touchez les quatre coins dans l\'ordre, dans le sens des aiguilles d\'une montre à partir du coin supérieur gauche. Vous avez quelques secondes.</string>
+    <string name="try_it">Essayer pendant 30 secondes</string>
+    <string name="turn_on">Activer</string>
+    <string name="turn_off">Désactiver</string>
+    <string name="state_on">C\'est activé : l\'écran tombe en panne quelques secondes après chaque déverrouillage. Pour le voir tout de suite, verrouillez le téléphone et déverrouillez-le.</string>
+    <string name="state_off">C\'est désactivé.</string>
+    <string name="permission_title">Une autorisation est nécessaire</string>
+    <string name="permission_text">Pour couvrir l\'écran, cette app doit pouvoir s\'afficher par-dessus les autres. Sur la page suivante, trouvez FBS, activez-la et revenez ici.\n\nSi Android indique que le paramètre est restreint, ouvrez la page Infos sur l\'appli de cette app, touchez les trois points en haut à droite et choisissez Autoriser les paramètres restreints.</string>
+    <string name="go_on">Continuer</string>
+    <string name="not_now">Pas maintenant</string>
+    <string name="exit_title">Sortie de secours</string>
+    <string name="exit_text">Maintenez le bouton de volume bas enfoncé pendant cinq secondes. Ou ouvrez la notification appelée FBS et touchez Désactiver. Ou redémarrez le téléphone en mode sans échec, où cette app ne fonctionne pas.</string>
+    <string name="care">Dites tout de suite à votre enfant que ce n\'est pas sa faute. Ne l\'utilisez pas avec une personne atteinte d\'épilepsie photosensible, ni sur un téléphone qui peut servir à demander de l\'aide : tant que l\'écran est en panne, on peut seulement répondre aux appels et passer un appel d\'urgence depuis l\'écran de verrouillage.</string>
+</resources>
