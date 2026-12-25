@@ -1,0 +1,64 @@
+yes: standard output: Broken pipe
+sdkmanager 0
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+15
+-rw-r--r-- 1 runner runner 59193 Dec 25 01:11 t.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 3264 ms
+== schermata
+Status: ok
+tocco language: 843 247
+tocco Italiano: 843 370
+== senza permesso: lo chiede
+tocco try_it: 540 1399
+tocco Continua: ASSENTE
+    topResumedActivity=ActivityRecord{8913c87 u0 io.github.ghiottolinux_netizen.fakebrokenscreen/.MainActivity t8}
+    topResumedActivity=ActivityRecord{8913c87 u0 io.github.ghiottolinux_netizen.fakebrokenscreen/.MainActivity t8}
+   finestra del guasto presente: 0
+chiuso con gli angoli:
+   finestra del guasto presente: 0
+== prova
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+tocco try_it: 540 1399
+   finestra del guasto presente: 1
+== un bambino che ci prova
+   finestra del guasto presente: 1
+== si chiude da sola dopo 30 s
+   finestra del guasto presente: 0
+== attiva, blocca, sblocca
+Pin set to '1234'
+Warning: Activity not started, its current task has been brought to the front
+tocco turn: 540 1573
+schermo acceso ma ancora bloccato:
+   finestra del guasto presente: 0
+appena sbloccato:
+   finestra del guasto presente: 0
+10 secondi dopo:
+   finestra del guasto presente: 0
+dopo gli angoli:
+   finestra del guasto presente: 0
+  * ServiceRecord{8fedfec u0 io.github.ghiottolinux_netizen.fakebrokenscreen/.GlitchService c:io.github.ghiottolinux_netizen.fakebrokenscreen}
+    isForeground=true foregroundId=1 types=0x40000000 foregroundNoti=Notification(channel=wait shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 actions=1 vis=PRIVATE)
+== riavvio
+   finestra del guasto presente: 0
+   finestra del guasto presente: 0
+== disattiva dalla notifica
+tocco turn: ASSENTE
+servizio dopo Disattiva: 1
+== errori
+12-25 01:13:20.290   348   348 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 01:13:20.303   348   348 I AndroidRuntime: Using default boot image
+12-25 01:13:20.303   348   348 I AndroidRuntime: Leaving lock profiling enabled
+12-25 01:13:25.961   829   829 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 01:14:26.339  2899  2899 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 01:14:26.344  2899  2899 I AndroidRuntime: Using default boot image
+12-25 01:14:26.344  2899  2899 I AndroidRuntime: Leaving lock profiling enabled
+12-25 01:14:26.512  2899  2899 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 01:14:27.952  2899  2899 D AndroidRuntime: Shutting down VM
+OK: killing emulator, bye bye
+OK
