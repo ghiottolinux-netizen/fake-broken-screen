@@ -11,6 +11,15 @@ echo "== traccia"; sed '1,/^__PROGRAM__$/d' $F > trace.js; cat >> trace.js <<'JS
   for (const [o, p] of [[director, 'd.'], [Glitch.prototype, 'g.']]) for (const k of Object.getOwnPropertyNames(o)) if (typeof o[k] === 'function' && !['constructor', 'S', 'piece'].includes(k)) o[k] = wrap(p + k, o[k]);
   draw = wrap('draw', draw); filtered = wrap('filtered', filtered); fromCore = wrap('fromCore', fromCore); cover = wrap('cover', cover); photograph = wrap('photograph', photograph); createPointer = wrap('createPointer', createPointer); }
 JS
+prog(){ sed '1,/^__PROGRAM__$/d' $F | sed 's/^function run(argv)/function run_real(argv)/'; }
+pezzo(){ { prog; echo "function run() { $.NSApplication.sharedApplication; const L = $.CALayer.layer; $2; return 'ok'; }"; } > piece.js; echo "$1: $(osascript -l JavaScript piece.js 2>&1 | tail -2)"; }
+echo "== pezzi"
+pezzo campione 'L.contents = swatch(0xff0000); layer(L, 0, 0, 10, 10, swatch(0x00ff00, .5))'
+pezzo inclina 'L.frame = $.NSMakeRect(0, 0, 100, 100); L.setAffineTransform($.CGAffineTransformMake(1, 0, 2, 1, 0, 0)); console.log(L.frame.size.width)'
+pezzo puntatore 'const p = createPointer(); p.set'
+pezzo opzioni '$.NSApplication.sharedApplication.presentationOptions = 0; console.log($.CGShieldingWindowLevel())'
+pezzo filtro 'L.magnificationFilter = $.kCAFilterNearest; console.log(ObjC.unwrap(L.magnificationFilter))'
+pezzo schermi 'console.log(ObjC.unwrap($.NSScreen.screens).map(s => [s.frame.size.width, s.frame.size.height, s.backingScaleFactor]))'
 osascript -l JavaScript trace.js try > $O/trace.log 2>&1 & T=$!; sleep 13; foto 00-traccia; kill $T 2>/dev/null; wait $T; echo "codice $?"; tail -12 $O/trace.log
 echo "== prova"; bash $F try > $O/try.log 2>&1 & P=$!; sleep 3; foto 01; sleep 2.5; foto 02; sleep 6; foto 03; sleep 4; foto 04; echo "attivo: $(vivi try)"; ps -axo pcpu,rss,command | grep "[p]rogram.js" | head -2
 echo "== parola"; scrivi "riparo"; sleep 1; echo "dopo parola sbagliata: $(vivi try)"; scrivi "ripara"; sleep 2; echo "dopo la parola: $(vivi try)"; wait $P; echo "codice $?"; cat $O/try.log; foto 05-dopo

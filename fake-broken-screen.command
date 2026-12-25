@@ -271,10 +271,12 @@ const clamp = (v, max) => Math.max(0, Math.min(v, max));
 const ink = (rgb, alpha) => $.NSColor.colorWithSRGBRedGreenBlueAlpha(
   (rgb >> 16) / 255, (rgb >> 8 & 255) / 255, (rgb & 255) / 255, alpha === undefined ? 1 : alpha);
 
-function layer(parent, x, y, w, h, color) {
+// A layer always shows a picture, even when it is a plain colour (see swatch): giving it
+// a colour crashes the program in this language.
+function layer(parent, x, y, w, h, contents) {
   const l = $.CALayer.layer;
   l.frame = $.NSMakeRect(x, y, w, h);
-  if (color) l.backgroundColor = color.CGColor;
+  if (contents) l.contents = contents;
   parent.addSublayer(l);
   return l;
 }
@@ -300,6 +302,15 @@ function draw(w, h, pixels, paint) {
 function fill(x, y, w, h, color) {
   color.setFill;
   $.NSBezierPath.fillRect($.NSMakeRect(x, y, w, h));
+}
+
+// A picture in the form that layers want; all of them can share it.
+const contents = (image, pixels) => image.layerContentsForContentsScale(pixels || 1);
+
+const swatches = {};
+function swatch(rgb, alpha) {
+  const key = rgb + '/' + alpha;
+  return swatches[key] = swatches[key] || contents(draw(1, 1, 1, () => fill(0, 0, 1, 1, ink(rgb, alpha))));
 }
 
 // ------------------------------------------------------------------ the picture to break
@@ -375,10 +386,11 @@ class Glitch {
     this.scale = Math.max(0.6, h / 1080);
     this.cell = Math.max(16, Math.round(32 * this.scale));
     this.blackouts = blackouts;         // the same on every monitor: they go black together
-    this.shot = photo.image ? cover(photo.image, w, h, pixels)
+    const shot = photo.image ? cover(photo.image, w, h, pixels)
       : draw(w, h, 1, () => fill(0, 0, w, h, ink(0x18305c)));
-    this.wrong = this.scramble();
-    this.tiles = [0, 1, 2, 3].map(i => $.NSColor.colorWithPatternImage(this.createTile(i)));
+    this.shot = contents(shot, pixels);
+    this.wrong = contents(this.scramble(shot));
+    this.tiles = [0, 1, 2, 3].map(i => contents(this.createTiles(i)));
 
     this.world = layer(root, 0, 0, w, h);
     this.world.contents = this.shot;
@@ -389,7 +401,7 @@ class Glitch {
     this.tints = layer(this.world, 0, 0, w, h);
     this.lines = this.createLines();
     this.snow = layer(this.world, 0, 0, w, 1);
-    this.snow.contents = this.createNoise();
+    this.snow.contents = contents(this.createNoise());
     this.snow.magnificationFilter = $.kCAFilterNearest;
 
     this.now = this.nextStep = this.blackoutEnd = 0;
@@ -453,8 +465,8 @@ class Glitch {
     this.slant();
     empty(this.tints);
     const right = W * int(52, 66) / 100;
-    layer(this.tints, 0, 0, W * int(26, 44) / 100, H, ink(0xd600be, 0.23));
-    layer(this.tints, right, 0, W - right, H, ink(0x00dc78, 0.16));
+    layer(this.tints, 0, 0, W * int(26, 44) / 100, H, swatch(0xd600be, 0.23));
+    layer(this.tints, right, 0, W - right, H, swatch(0x00dc78, 0.16));
     this.dots(0, 20, 34, 26, 48);
     this.dots(1, 16, 30, 18, 34);
     this.snow.frame = $.NSMakeRect(0, H * int(70, 95) / 100, W, this.S(int(26, 52)));
@@ -462,15 +474,15 @@ class Glitch {
 
   dots(tile, w0, w1, h0, h1) {
     const c = this.cell, w = Math.floor(this.W * int(w0, w1) / 100 / c) * c, h = Math.floor(this.H * int(h0, h1) / 100 / c) * c;
-    layer(this.tints, int(0, Math.floor((this.W - w) / c)) * c, int(0, Math.floor((this.H - h) / c)) * c, w, h, this.tiles[tile]);
+    const x = int(0, Math.floor((this.W - w) / c)) * c, y = int(0, Math.floor((this.H - h) / c)) * c;
+    this.piece(this.tints, this.tiles[tile], x, y, w, h, x, y);
   }
 
   // ---- damaged areas
 
   // Shows the part of a picture that starts at sx, sy.
   piece(parent, picture, x, y, w, h, sx, sy) {
-    const l = layer(parent, x, y, w, h);
-    l.contents = picture;
+    const l = layer(parent, x, y, w, h, picture);
     l.contentsRect = $.NSMakeRect(sx / this.W, sy / this.H, w / this.W, h / this.H);
     return l;
   }
@@ -487,9 +499,9 @@ class Glitch {
       const y0 = (y + i) * c, y1 = Math.min(H, y0 + c), w = x1 - x0, h = y1 - y0;
       if (w <= 0 || h <= 0) continue;
       const kind = Math.random() < 0.2 ? int(0, 4) : main;
-      if (kind === 3) layer(patch.layer, x0, y0, w, h, $.NSColor.blackColor);
+      if (kind === 3) layer(patch.layer, x0, y0, w, h, swatch(0));
       else this.piece(patch.layer, kind ? this.wrong : this.shot, x0, y0, w, h, clamp(x0 + jumpX, W - w), clamp(y0 + jumpY, H - h));
-      if (kind >= 2) layer(patch.layer, x0, y0, w, h, tile);
+      if (kind >= 2) this.piece(patch.layer, tile, x0, y0, w, h, x0, y0);
     }
   }
 
@@ -514,7 +526,7 @@ class Glitch {
 
   // Fixed vertical lines, plus a dense area that looks like a barcode.
   createLines() {
-    const { W, H } = this, lines = [], add = (born, x, w) => lines.push({ born, layer: layer(this.world, x, 0, w, H, ink(pick(INKS))) });
+    const { W, H } = this, lines = [], add = (born, x, w) => lines.push({ born, layer: layer(this.world, x, 0, w, H, swatch(pick(INKS))) });
     for (let i = 0; i < 11; i++) add(1.8 + 0.4 * i, int(0, W), this.S(int(1, 4)));
     let x = W * int(12, 76) / 100;
     for (const end = x + W * int(7, 12) / 100; x < end;) {
@@ -536,9 +548,9 @@ class Glitch {
   // ---- raw material
 
   // The same picture with its colours scrambled.
-  scramble() {
+  scramble(shot) {
     const v = (x, y, z) => $.CIVector.vectorWithXYZW(x, y, z, 0);
-    return fromCore(filtered(this.shot, [
+    return fromCore(filtered(shot, [
       ['CIColorMatrix', { inputRVector: v(0, 1, 0), inputGVector: v(0, 0, 1), inputBVector: v(1, 0, 0) }],
       ['CIColorPosterize', { inputLevels: $(5) }]
     ]), this.W, this.H, 1);
@@ -560,11 +572,11 @@ class Glitch {
     });
   }
 
-  // Small coloured dashes at regular intervals: the classic sign of failing video memory.
-  createTile(i) {
+  // Small coloured dashes at regular intervals, all over the screen: the classic sign of failing video memory.
+  createTiles(i) {
     const c = this.cell, u = Math.max(2, Math.floor(c / 8)), thin = Math.floor(u / 2) + 1;
     const box = (color, x, y, w, h) => fill(x * u, y * u, w, h, color);
-    return draw(c * 2, c, 1, () => {
+    const tile = draw(c * 2, c, 1, () => {
       if (i === 0) {
         for (const [n, x] of [0, 8, 4, 12].entries()) box(ink(n % 2 ? 0x00ff00 : 0xff00ff), x, n * 2, u * 2, thin);
       } else if (i === 1) {
@@ -577,6 +589,7 @@ class Glitch {
         box(ink(0xffffff), 6, 3, u * 3, thin);
       }
     });
+    return draw(this.W, this.H, 1, () => fill(0, 0, this.W, this.H, $.NSColor.colorWithPatternImage(tile)));
   }
 }
 
