@@ -1,0 +1,43 @@
+avd 0
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Android 9
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Success
+impostazione all'inizio: 
+== telefono mai usato a schermo intero
+OK   1 guasto
+OK   1 quattro angoli
+OK   2 guasto
+OK   2 quattro angoli
+OK   3 guasto
+OK   3 quattro angoli
+OK   4 guasto
+OK   4 quattro angoli
+== telefono gia' usato a schermo intero
+OK   1 guasto
+OK   1 quattro angoli
+OK   2 guasto
+OK   2 quattro angoli
+OK   3 guasto
+OK   3 quattro angoli
+OK   4 guasto
+OK   4 quattro angoli
+== tasto del volume
+OK   1 guasto
+OK   1 tre secondi: resta
+OK   1 piu' di cinque secondi: normale
+OK   2 guasto
+OK   2 tre secondi: resta
+OK   2 piu' di cinque secondi: normale
+OK   3 guasto
+OK   3 tre secondi: resta
+OK   3 piu' di cinque secondi: normale
+   Current: 2 (speaker): 0, 40000000 (default): 5
+   Current: 40000000 (default): 6
+OK: killing emulator, bye bye
+OK
