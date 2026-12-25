@@ -1,0 +1,75 @@
+avd 0
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+Android 8.0.0
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app firmata: 4e1b8e424bb54411889007a4b6f2a61704d9b5769583f45e54a789cd496a7012  t.apk
+Success
+failed to clear the 'main' log
+== schermata
+   tocco language: 843 182
+   tocco Italiano: 843 305
+== prima prova: chiede il permesso
+   tocco try_it: 540 1334
+   tocco Continua: 857 1487
+   tocco Allow display over other apps: 462 546
+   indietro: 2
+OK   dato il permesso, la prova parte da sola
+   tocco Got it: ASSENTE
+OK   i quattro angoli la chiudono
+OK   (finita comunque)
+== seconda prova
+   tocco try_it: 540 1334
+OK   attiva
+OK   angoli nell'ordine sbagliato: resta
+   passati 13 s
+OK   dopo 30 secondi finisce da sola
+   passati 30 s
+OK   e il servizio si spegne
+== attiva
+   tocco turn: 540 1508
+OK   servizio in attesa
+OK   schermo ancora normale
+Pin set to '1234'
+OK   acceso ma bloccato: niente
+OK   appena sbloccato: normale
+OK   qualche secondo dopo lo sblocco: guasto
+OK   tasti e gesti: resta
+OK   bloccato e sbloccato di nuovo: ancora guasto
+OK   quattro angoli: normale
+OK   resta normale fino al prossimo sblocco
+OK   ma il servizio aspetta ancora
+== chiamate
+OK   guasto
+OK   quattro angoli: normale
+== uscita di emergenza: tasto del volume (/dev/input/event1)
+OK   guasto
+OK   tre secondi: resta
+OK   sei secondi: normale
+OK   resta normale fino al prossimo sblocco
+OK   il servizio aspetta ancora
+== uscita di emergenza: notifica
+OK   guasto
+   tentativi: 1, notifica: 133 1857
+   tocco Disattiva: 540 2031
+OK   la notifica lo spegne
+OK   servizio spento
+== riavvio
+   tocco turn: 540 1508
+OK   attivo
+== orizzontale
+OK   guasto
+OK   girato: ancora guasto
+OK   quattro angoli in orizzontale: normale
+== disattiva
+   tocco turn: 540 1508
+OK   servizio spento
+OK   dopo lo sblocco: normale
+== errori
+(niente = pulito)
+OK: killing emulator, bye bye
+OK
