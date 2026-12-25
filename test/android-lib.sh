@@ -10,7 +10,7 @@ aspetta(){ timeout 240 adb wait-for-device || { echo "emulatore assente"; tail -
 aspetta; echo "Android $(adb shell getprop ro.build.version.release)"
 adb shell settings put system screen_off_timeout 600000; adb shell settings put global hide_error_dialogs 1
 keytool -genkeypair -keystore t.jks -storepass prova1 -keypass prova1 -alias t -keyalg RSA -validity 100 -dname CN=t > /dev/null 2>&1      # firma provvisoria, solo per la prova
-BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); cp $O/app-release-unsigned.apk t.apk; $BT/apksigner sign --ks t.jks --ks-pass pass:prova1 t.apk; adb install t.apk | tail -1
+BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); cp $O/app-release-unsigned.apk t.apk; $BT/apksigner sign --ks t.jks --ks-pass pass:prova1 t.apk; [ -f fake-broken-screen.apk ] && cp fake-broken-screen.apk t.apk && echo "app firmata: $(sha256sum t.apk)"; adb install t.apk | tail -1
 foto(){ timeout 30 adb exec-out screencap -p > $O/$1.png; }
 punto(){ rm -f u.xml; timeout 40 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; timeout 20 adb pull /sdcard/u.xml u.xml > /dev/null 2>&1; adb shell rm -f /sdcard/u.xml; python3 - "$1" <<'PY'
 import html,re,sys

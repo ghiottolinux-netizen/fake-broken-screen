@@ -2,7 +2,8 @@
 # android.sh <livello API>
 . test/android-lib.sh
 adb logcat -c
-echo "== schermata"; apri; foto 01-inglese; tocca language; sleep 1; foto 02-lingue; tocca Italiano; sleep 2; foto 03-italiano
+echo "== schermata"; apri; foto 01-inglese; tocca language; sleep 1; foto 02-lingue
+if [ $API = 35 ]; then for l in Español Français Deutsch Português Italiano; do tocca $l; sleep 2; foto lingua-$l-1; adb shell input swipe 540 1900 540 300 400; sleep 1; foto lingua-$l-2; adb shell input swipe 540 300 540 1900 400; sleep 1; [ $l = Italiano ] || { tocca language; sleep 1; }; done; else tocca Italiano; fi; sleep 2; foto 03-italiano
 echo "== prima prova: chiede il permesso"; tocca try_it; sleep 1; foto 04-permesso; tocca Continua; sleep 4; foto 05-impostazioni; [ $API -ge 30 ] && { tocca FBS; sleep 2; }; tocca "Allow display over other apps"; sleep 1; foto 06-permesso-dato; for i in 1 2 3; do adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q $PKG && break; adb shell input keyevent BACK; sleep 1.5; done; echo "   indietro: $i"
 atteso 1 "dato il permesso, la prova parte da sola" 5; sleep 3; foto 07-prova; tocca "Got it" 1; sleep 2; angoli; atteso 0 "i quattro angoli la chiudono" 3; sleep 28; atteso 0 "(finita comunque)"
 echo "== seconda prova"; apri; tocca try_it; T=$(date +%s); adb shell input keyevent HOME; sleep 0.4; foto 08-prova-1; sleep 3.6; foto 09-prova-5; sleep 5; foto 10-prova-10; atteso 1 "attiva"
@@ -13,7 +14,7 @@ adb shell locksettings set-pin 1234 | tail -1; blocca; sleep 5; atteso 0 "acceso
 for k in HOME BACK APP_SWITCH VOLUME_UP; do adb shell input keyevent $k; done; adb shell input tap 540 1200; adb shell input swipe 540 2390 540 1200 150; sleep 3; foto 11-tasti; atteso 1 "tasti e gesti: resta"
 blocca; sblocca; sleep 5; atteso 1 "bloccato e sbloccato di nuovo: ancora guasto"; angoli; atteso 0 "quattro angoli: normale" 3; sleep 8; atteso 0 "resta normale fino al prossimo sblocco"; servizio 1 "ma il servizio aspetta ancora"
 echo "== chiamate"; blocca; sblocca; atteso 1 "guasto" 15; sleep 8; adb emu gsm call 5551234 > /dev/null; sleep 4; foto 23-chiamata-in-arrivo; adb emu gsm cancel 5551234 > /dev/null; sleep 1; blocca; sleep 2; foto 24-bloccato-durante-il-guasto; adb shell am start -a com.android.phone.EmergencyDialer.DIAL 2>&1 | grep -i error; sleep 4; foto 25-emergenza; adb shell input keyevent BACK; adb shell input keyevent HOME; sblocca; sleep 4; angoli; atteso 0 "quattro angoli: normale" 3
-echo "== uscita di emergenza dalla notifica"; blocca; sblocca; atteso 1 "guasto" 15; sleep 6; adb shell "input swipe 540 3 540 1500 200; sleep 1.5; input swipe 540 3 540 1500 200"; sleep 2.5; foto 16-due-scorrimenti
+echo "== uscita di emergenza dalla notifica"; blocca; sblocca; atteso 1 "guasto" 15; sleep 6; adb shell "input swipe 540 3 540 1500 700; sleep 0.8; input swipe 540 30 540 1700 700"; sleep 2.5; foto 16-due-scorrimenti
 [ "$(punto FBS)" = ASSENTE ] && { echo "   due scorrimenti non bastano"; adb shell cmd statusbar collapse; sleep 1; adb shell input swipe 540 3 540 1500 200; sleep 2; }
 p=$(punto FBS); echo "   notifica: $p"; if [ "$(punto Disattiva)" = ASSENTE ] && [ "$p" != ASSENTE ]; then set -- $p; adb shell input swipe $1 $2 $1 $(($2 + 500)) 400; sleep 1.5; fi; foto 18-notifica-aperta
 tocca Disattiva; atteso 0 "la notifica lo spegne" 4; servizio 0 "servizio spento"; adb shell cmd statusbar collapse; sleep 1; foto 19-dopo
