@@ -15,5 +15,5 @@
     <string name="not_now">Ahora no</string>
     <string name="exit_title">Salida de emergencia</string>
     <string name="exit_text">Desliza dos veces seguidas hacia abajo desde el borde superior de la pantalla, abre la notificación llamada FBS y toca Desactivar. O mantén pulsado el botón de encendido y reinicia el teléfono en modo seguro.</string>
-    <string name="care">Dile enseguida a tu hijo que no es culpa suya. No lo uses con nadie que tenga epilepsia fotosensible.</string>
+    <string name="care">Dile enseguida a tu hijo que no es culpa suya. No lo uses con nadie que tenga epilepsia fotosensible, ni en un teléfono que pueda hacer falta para pedir ayuda: mientras la pantalla está averiada solo funciona la llamada de emergencia de la pantalla de bloqueo.</string>
 </resources>

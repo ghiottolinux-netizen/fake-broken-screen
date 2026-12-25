@@ -8,8 +8,8 @@
 #  To bring the screen back, type the word shown in the menu: "repair" works in
 #  every language. Emergency exit: hold down Cmd and Option for three seconds.
 #
-#  It does not change your files or settings. It shows your wallpaper, or a picture
-#  of the desktop kept in memory only, full screen and "broken".
+#  It does not change your files or settings. It shows your wallpaper full screen and
+#  "broken"; or a picture of the desktop, deleted at once, if macOS already allows it.
 #  "Turn on" adds it to the programs that start when you log in.
 #  "Turn off" removes everything.
 #

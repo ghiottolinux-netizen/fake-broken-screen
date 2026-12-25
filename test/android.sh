@@ -1,37 +1,6 @@
 #!/bin/bash
 # android.sh <livello API>
-export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-API=$1; PKG=io.github.ghiottolinux_netizen.fakebrokenscreen; O=results
-IMG="system-images;android-$API;google_apis;x86_64"; API=${API%%.*}
-yes 2>/dev/null | sdkmanager --install "$IMG" emulator platform-tools > /dev/null 2>&1
-echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null 2>&1; echo "avd $?"
-emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > $O/emulator.log 2>&1 &
-aspetta(){ timeout 240 adb wait-for-device || { echo "emulatore assente"; tail -5 $O/emulator.log; exit 1; }; for i in $(seq 1 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep ${1:-25}; }
-aspetta; echo "Android $(adb shell getprop ro.build.version.release)"
-adb shell settings put system screen_off_timeout 600000; adb shell settings put global hide_error_dialogs 1
-keytool -genkeypair -keystore t.jks -storepass prova1 -keypass prova1 -alias t -keyalg RSA -validity 100 -dname CN=t > /dev/null 2>&1      # firma provvisoria, solo per la prova
-BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); cp $O/app-release-unsigned.apk t.apk; $BT/apksigner sign --ks t.jks --ks-pass pass:prova1 t.apk; adb install t.apk | tail -1
-foto(){ timeout 30 adb exec-out screencap -p > $O/$1.png; }
-punto(){ rm -f u.xml; timeout 40 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; timeout 20 adb pull /sdcard/u.xml u.xml > /dev/null 2>&1; adb shell rm -f /sdcard/u.xml; python3 - "$1" <<'PY'
-import html,re,sys
-try: s=open('u.xml',encoding='utf8').read()
-except OSError: print("ASSENTE"); sys.exit()
-for n in re.findall(r'<node[^>]*>',s):
-    a={k:html.unescape(v) for k,v in re.findall(r'([\w-]+)="([^"]*)"',n)}
-    if sys.argv[1].lower() in (a.get('text','').lower(),a.get('content-desc','').lower(),a.get('resource-id','').split('/')[-1].lower()):
-        x=list(map(int,re.findall(r'\d+',a['bounds']))); print((x[0]+x[2])//2,(x[1]+x[3])//2); break
-else: print("ASSENTE")
-PY
-}
-tocca(){ local p i; for i in $(seq 1 ${2:-3}); do p=$(punto "$1"); [ "$p" != ASSENTE ] && break; sleep 1; done; echo "   tocco $1: $p"; [ "$p" != ASSENTE ] && adb shell input tap $p; }
-guasto(){ adb shell dumpsys window windows | tr -d '\r' | awk -v p="$PKG" '/Window #/{w=index($0,p"}")>0} w&&/ty=APPLICATION_OVERLAY/{n++} END{print n+0}'; }
-atteso(){ local g i; for i in $(seq 1 ${3:-1}); do g=$(guasto); [ "$g" = "$1" ] && break; sleep 1; done; [ "$g" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $g)"; }   # atteso <0|1> <che cosa> [secondi di pazienza]
-servizio(){ local s=$(adb shell dumpsys activity services $PKG | grep -c "isForeground=true"); [ "$s" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $s)"; }
-angoli(){ adb shell "input tap 120 330; input tap 960 330; input tap 960 2150; input tap 120 2150"; sleep 1; }
-apri(){ adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 2; }
-blocca(){ adb shell input keyevent HOME; adb shell input keyevent SLEEP; sleep 2; adb shell input keyevent WAKEUP; sleep 1; }
-sblocca(){ adb shell wm dismiss-keyguard; sleep 1.5; adb shell input text 1234; adb shell input keyevent ENTER; }
+. test/android-lib.sh
 adb logcat -c
 echo "== schermata"; apri; foto 01-inglese; tocca language; sleep 1; foto 02-lingue; tocca Italiano; sleep 2; foto 03-italiano
 echo "== prima prova: chiede il permesso"; tocca try_it; sleep 1; foto 04-permesso; tocca Continua; sleep 4; foto 05-impostazioni; [ $API -ge 30 ] && { tocca FBS; sleep 2; }; tocca "Allow display over other apps"; sleep 1; foto 06-permesso-dato; for i in 1 2 3; do adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q $PKG && break; adb shell input keyevent BACK; sleep 1.5; done; echo "   indietro: $i"
@@ -43,6 +12,7 @@ echo "== attiva"; adb shell input keyevent HOME; apri; tocca turn; sleep 2; foto
 adb shell locksettings set-pin 1234 | tail -1; blocca; sleep 5; atteso 0 "acceso ma bloccato: niente"; foto 14-bloccato; sblocca; atteso 0 "appena sbloccato: normale"; atteso 1 "qualche secondo dopo lo sblocco: guasto" 15; sleep 9; foto 15-sbloccato
 for k in HOME BACK APP_SWITCH VOLUME_UP; do adb shell input keyevent $k; done; adb shell input tap 540 1200; adb shell input swipe 540 2390 540 1200 150; sleep 3; foto 11-tasti; atteso 1 "tasti e gesti: resta"
 blocca; sblocca; sleep 5; atteso 1 "bloccato e sbloccato di nuovo: ancora guasto"; angoli; atteso 0 "quattro angoli: normale" 3; sleep 8; atteso 0 "resta normale fino al prossimo sblocco"; servizio 1 "ma il servizio aspetta ancora"
+echo "== chiamate"; blocca; sblocca; atteso 1 "guasto" 15; sleep 8; adb emu gsm call 5551234 > /dev/null; sleep 4; foto 23-chiamata-in-arrivo; adb emu gsm cancel 5551234 > /dev/null; sleep 1; blocca; sleep 2; foto 24-bloccato-durante-il-guasto; adb shell am start -a com.android.phone.EmergencyDialer.DIAL 2>&1 | grep -i error; sleep 4; foto 25-emergenza; adb shell input keyevent BACK; adb shell input keyevent HOME; sblocca; sleep 4; angoli; atteso 0 "quattro angoli: normale" 3
 echo "== uscita di emergenza dalla notifica"; blocca; sblocca; atteso 1 "guasto" 15; sleep 6; adb shell "input swipe 540 3 540 1500 200; sleep 0.5; input swipe 540 3 540 1500 200"; sleep 2.5; foto 16-due-scorrimenti
 [ "$(punto FBS)" = ASSENTE ] && { echo "   due scorrimenti non bastano"; adb shell cmd statusbar collapse; sleep 1; adb shell input swipe 540 3 540 1500 200; sleep 2; }
 p=$(punto FBS); echo "   notifica: $p"; if [ "$(punto Disattiva)" = ASSENTE ] && [ "$p" != ASSENTE ]; then set -- $p; adb shell input swipe $1 $2 $1 $(($2 + 500)) 400; sleep 1.5; fi; foto 18-notifica-aperta
