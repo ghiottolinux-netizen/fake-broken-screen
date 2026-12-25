@@ -4,9 +4,9 @@ adb root; sleep 3; adb wait-for-device; adb shell appops set $PKG SYSTEM_ALERT_W
 adb logcat -c; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell input keyevent HOME
 prova(){ adb shell am start-foreground-service -n $PKG/.GlitchService -a ${1:-try} > /dev/null; }
 echo "== tendina"; n=0
-while IFS='|' read -r nome gesti; do n=$((n + 1)); r=""
-  for i in 1 2 3; do prova; sleep 8; adb shell "$gesti" < /dev/null; sleep 1.5; p=$(punto FBS < /dev/null); r="$r [$p]"; [ $i = 1 ] && foto g$n; adb shell cmd statusbar collapse < /dev/null; sleep 1; angoli < /dev/null; sleep 1; done; echo "$nome:$r"
-done <<'G'
+while IFS='|' read -r nome gesti <&3; do n=$((n + 1)); r=""
+  for i in 1 2 3; do prova; sleep 8; adb shell "$gesti" < /dev/null; sleep 1.5; p=$(punto FBS); [ "$p" = ASSENTE ] && p=$(punto "Turn off"); r="$r [$p]"; [ $i = 1 ] && foto g$n; adb shell cmd statusbar collapse < /dev/null; sleep 1; angoli < /dev/null; sleep 1; done; echo "$nome:$r"
+done 3<<'G'
 mezzo secondo|input swipe 540 3 540 1500 200; sleep 0.5; input swipe 540 3 540 1500 200
 un secondo|input swipe 540 3 540 1500 200; sleep 1; input swipe 540 3 540 1500 200
 un secondo, dalla barra|input swipe 540 3 540 1500 200; sleep 1; input swipe 540 60 540 1500 400
