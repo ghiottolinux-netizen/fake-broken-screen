@@ -184,13 +184,23 @@ turn_on() {
 </plist>
 PLIST
   # launchd starts it right now too: this file tells it to only wait, this time.
+  stop
   touch "$DIR/wait"
-  launchctl bootout "gui/$UID/$LABEL" 2>/dev/null
   launchctl bootstrap "gui/$UID" "$AGENT"
 }
 
-turn_off() {
+# launchd takes a moment to stop a program: starting it again too early fails.
+stop() {
+  local i
   launchctl bootout "gui/$UID/$LABEL" 2>/dev/null
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    launchctl print "gui/$UID/$LABEL" > /dev/null 2>&1 || return 0
+    sleep 0.5
+  done
+}
+
+turn_off() {
+  stop
   rm -f "$AGENT"
   rm -rf "$DIR"
 }
