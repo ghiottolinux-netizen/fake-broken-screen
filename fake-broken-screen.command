@@ -644,7 +644,7 @@ const director = {
     if (!app.isActive) app.activateIgnoringOtherApps(true);
     // No Dock, no menu bar, no Cmd+Tab, no Cmd+H.
     if (app.isActive && app.presentationOptions != 298) app.presentationOptions = 298;
-    if (!this.windows.some(w => w.isKeyWindow)) this.windows[0].makeKeyAndOrderFront(null);
+    if (!this.windows.some(w => w.isKeyWindow)) this.windows[0].makeKeyAndOrderFront($());
     if (app.isActive) this.heard = clock();
   },
 
@@ -671,7 +671,7 @@ const director = {
     this.glitches = [];
     $.NSCursor.arrowCursor.set;
     if (MODE === 'try') $.exit(0);
-    app.hide(null);
+    app.hide($());
   },
 
   tick() {
@@ -736,10 +736,10 @@ function run(argv) {
     if (files.fileExistsAtPath(waitFile)) files.removeItemAtPathError(waitFile, null);     // just turned on
     else director.due = clock() + DELAY_LOGIN;
     $.NSDistributedNotificationCenter.defaultCenter.addObserverSelectorNameObjectSuspensionBehavior(
-      target, 'unlocked:', 'com.apple.screenIsUnlocked', null, 4);      // 4 = at once, even in the background
+      target, 'unlocked:', 'com.apple.screenIsUnlocked', $(), 4);      // 4 = at once, even in the background
   } else {
     director.due = clock();
   }
-  $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.08, target, 'tick:', null, true);
+  $.NSTimer.scheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(0.08, target, 'tick:', $(), true);
   app.run;
 }
