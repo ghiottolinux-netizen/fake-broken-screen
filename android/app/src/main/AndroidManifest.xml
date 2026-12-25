@@ -8,18 +8,17 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- The name is short because Android shows it in many places: it must not give the trick away. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="@string/name"
         android:theme="@style/App">
 
-        <!-- A short name under the icon, so that it does not give the trick away. -->
         <activity
             android:name=".MainActivity"
             android:excludeFromRecents="true"
-            android:exported="true"
-            android:label="@string/icon_name">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

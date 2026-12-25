@@ -11,12 +11,15 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.graphics.Point
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.provider.Settings.canDrawOverlays
+import android.view.Gravity
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 
@@ -83,18 +86,33 @@ class GlitchService : Service() {
 
     private fun breakScreen() {
         if (view != null || !canDrawOverlays(this)) return
+        val glitch = GlitchView(this) { repair() }
+        getSystemService(WindowManager::class.java).addView(glitch, wholeScreen())
+        view = glitch
+    }
+
+    private fun wholeScreen(): LayoutParams {
+        val size = Point(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
+        // Before Android 11 that would leave out the strip with the buttons.
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT < 30) getSystemService(WindowManager::class.java).defaultDisplay.getRealSize(size)
         val place = LayoutParams(
-            LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT, LayoutParams.TYPE_APPLICATION_OVERLAY,
+            size.x, size.y, LayoutParams.TYPE_APPLICATION_OVERLAY,
             LayoutParams.FLAG_LAYOUT_IN_SCREEN or LayoutParams.FLAG_LAYOUT_NO_LIMITS or LayoutParams.FLAG_HARDWARE_ACCELERATED,
             PixelFormat.TRANSLUCENT
         )
+        place.gravity = Gravity.TOP or Gravity.LEFT
         if (Build.VERSION.SDK_INT >= 28) place.layoutInDisplayCutoutMode =
             if (Build.VERSION.SDK_INT >= 30) LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             else LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
         if (Build.VERSION.SDK_INT >= 30) place.fitInsetsTypes = 0
-        val glitch = GlitchView(this) { repair() }
-        getSystemService(WindowManager::class.java).addView(glitch, place)
-        view = glitch
+        return place
+    }
+
+    /** The phone has been turned on its side. */
+    override fun onConfigurationChanged(configuration: Configuration) {
+        super.onConfigurationChanged(configuration)
+        view?.let { getSystemService(WindowManager::class.java).updateViewLayout(it, wholeScreen()) }
     }
 
     private fun repair() {
@@ -117,10 +135,10 @@ class GlitchService : Service() {
         val texts = Settings.localized(this)
         val off = PendingIntent.getService(this, 0, Intent(this, GlitchService::class.java).setAction(OFF), PendingIntent.FLAG_IMMUTABLE)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.icon_name), NotificationManager.IMPORTANCE_LOW))
+            NotificationChannel(CHANNEL, getString(R.string.name), NotificationManager.IMPORTANCE_LOW))
         val builder = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.icon_name))
+            .setContentTitle(getString(R.string.name))
             .addAction(Notification.Action.Builder(null, texts.getString(R.string.turn_off), off).build())
             .setOngoing(true)
         if (Build.VERSION.SDK_INT >= 31) builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)

@@ -10,7 +10,7 @@
     <string name="state_on">Eingeschaltet: Der Bildschirm geht wenige Sekunden nach jedem Entsperren kaputt. Sofort ansehen: Telefon sperren und wieder entsperren.</string>
     <string name="state_off">Ausgeschaltet.</string>
     <string name="permission_title">Eine Berechtigung ist nötig</string>
-    <string name="permission_text">Um den Bildschirm zu verdecken, muss diese App über anderen Apps eingeblendet werden dürfen. Suchen Sie auf der nächsten Seite Fake Broken Screen, schalten Sie die App ein und kommen Sie hierher zurück.\n\nWenn Android meldet, dass die Einstellung eingeschränkt ist, öffnen Sie die App-Info dieser App, tippen Sie oben rechts auf die drei Punkte und wählen Sie Eingeschränkte Einstellungen zulassen.</string>
+    <string name="permission_text">Um den Bildschirm zu verdecken, muss diese App über anderen Apps eingeblendet werden dürfen. Suchen Sie auf der nächsten Seite FBS, schalten Sie die App ein und kommen Sie hierher zurück.\n\nWenn Android meldet, dass die Einstellung eingeschränkt ist, öffnen Sie die App-Info dieser App, tippen Sie oben rechts auf die drei Punkte und wählen Sie Eingeschränkte Einstellungen zulassen.</string>
     <string name="go_on">Weiter</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="exit_title">Notausgang</string>

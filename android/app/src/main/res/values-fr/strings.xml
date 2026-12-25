@@ -10,7 +10,7 @@
     <string name="state_on">C\'est activé : l\'écran tombe en panne quelques secondes après chaque déverrouillage. Pour le voir tout de suite, verrouillez le téléphone et déverrouillez-le.</string>
     <string name="state_off">C\'est désactivé.</string>
     <string name="permission_title">Une autorisation est nécessaire</string>
-    <string name="permission_text">Pour couvrir l\'écran, cette app doit pouvoir s\'afficher par-dessus les autres. Sur la page suivante, trouvez Fake Broken Screen, activez-la et revenez ici.\n\nSi Android indique que le paramètre est restreint, ouvrez la page Infos sur l\'appli de cette app, touchez les trois points en haut à droite et choisissez Autoriser les paramètres restreints.</string>
+    <string name="permission_text">Pour couvrir l\'écran, cette app doit pouvoir s\'afficher par-dessus les autres. Sur la page suivante, trouvez FBS, activez-la et revenez ici.\n\nSi Android indique que le paramètre est restreint, ouvrez la page Infos sur l\'appli de cette app, touchez les trois points en haut à droite et choisissez Autoriser les paramètres restreints.</string>
     <string name="go_on">Continuer</string>
     <string name="not_now">Pas maintenant</string>
     <string name="exit_title">Sortie de secours</string>

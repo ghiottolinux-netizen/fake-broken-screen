@@ -74,6 +74,12 @@ class MainActivity : Activity() {
         refresh()
     }
 
+    // Android shows the notification only if it is sent again after the permission has been given.
+    override fun onRequestPermissionsResult(request: Int, permissions: Array<String>, results: IntArray) {
+        super.onRequestPermissionsResult(request, permissions, results)
+        if (settings.on) GlitchService.send(this, GlitchService.WAIT)
+    }
+
     private fun askForPermission(action: String) {
         AlertDialog.Builder(this)
             .setTitle(R.string.permission_title)

@@ -10,7 +10,7 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[solo mac]') }}
     strategy:
       fail-fast: false
-      matrix: { api: [28, 35, 36] }
+      matrix: { api: ['26', '29', '33', '35', '37.0'] }
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

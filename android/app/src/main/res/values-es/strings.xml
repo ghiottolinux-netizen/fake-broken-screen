@@ -10,7 +10,7 @@
     <string name="state_on">Está activado: la pantalla se avería unos segundos después de cada desbloqueo. Para verlo ahora, bloquea el teléfono y desbloquéalo.</string>
     <string name="state_off">Está desactivado.</string>
     <string name="permission_title">Hace falta un permiso</string>
-    <string name="permission_text">Para cubrir la pantalla, esta app debe poder mostrarse sobre otras apps. En la página siguiente busca Fake Broken Screen, actívala y vuelve aquí.\n\nSi Android dice que el ajuste está restringido, abre la página Información de la aplicación de esta app, toca los tres puntos de arriba a la derecha y elige Permitir ajustes restringidos.</string>
+    <string name="permission_text">Para cubrir la pantalla, esta app debe poder mostrarse sobre otras apps. En la página siguiente busca FBS, actívala y vuelve aquí.\n\nSi Android dice que el ajuste está restringido, abre la página Información de la aplicación de esta app, toca los tres puntos de arriba a la derecha y elige Permitir ajustes restringidos.</string>
     <string name="go_on">Continuar</string>
     <string name="not_now">Ahora no</string>
     <string name="exit_title">Salida de emergencia</string>
