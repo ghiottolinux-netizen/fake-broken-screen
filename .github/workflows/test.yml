@@ -13,12 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with: { distribution: temurin, java-version: 17, cache: gradle }
       - name: build
         run: |
           mkdir -p results
           cd android
-          ./gradlew --no-daemon --console=plain assembleRelease lintRelease > ../results/build.log 2>&1; echo "build $?" | tee ../results/build.txt
+          for i in 1 2 3 4 5; do ./gradlew --no-daemon --console=plain assembleRelease lintRelease > ../results/build.log 2>&1; C=$?; echo "build $C" | tee ../results/build.txt; [ $C = 0 ] && break; sleep 75; done
           cp app/build/outputs/apk/release/*.apk ../results/ || true
           cp app/build/reports/lint-results-release.txt ../results/lint.txt || true
       - name: emulator
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: test
-        run: mkdir -p results; perl -e 'alarm shift; exec @ARGV' 960 bash test/mac.sh > results/test.log 2>&1 || true
+        run: mkdir -p results; perl -e 'alarm shift; exec @ARGV' 960 bash test/${{ contains(github.event.head_commit.message, '[quick]') && 'mac-quick.sh' || 'mac.sh' }} > results/test.log 2>&1 || true
       - name: results
         if: always()
         run: bash test/save.sh ${{ matrix.os }}

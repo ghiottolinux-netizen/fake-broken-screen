@@ -6,7 +6,7 @@
 #  then choose a language and an option.
 #
 #  To bring the screen back, type the word shown in the menu: "repair" works in
-#  every language. Emergency exit: Cmd+Option+Esc.
+#  every language. Emergency exit: hold down Cmd and Option for three seconds.
 #
 #  It does not change your files or settings. It shows your wallpaper, or a picture
 #  of the desktop kept in memory only, full screen and "broken".
@@ -41,7 +41,7 @@ text_en() {
   T_EXIT="Exit"
   T_LANG="Language"
   T_BACK="To bring the screen back, type (even if you cannot see the letters):"
-  T_HELP="Emergency exit: Cmd+Option+Esc."
+  T_HELP="Emergency exit: hold down Cmd and Option for three seconds."
   T_ASK="Number, then Enter:"
   T_ON1="It is on: a few seconds after your next login, the screen breaks."
   T_ON2="To see it now, press Ctrl+Cmd+Q and unlock the screen."
@@ -60,7 +60,7 @@ text_it() {
   T_EXIT="Esci"
   T_LANG="Lingua"
   T_BACK="Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):"
-  T_HELP="Uscita di emergenza: Cmd+Opzione+Esc."
+  T_HELP="Uscita di emergenza: tieni premuti Cmd e Opzione per tre secondi."
   T_ASK="Numero e Invio:"
   T_ON1="Attivato: dal prossimo accesso lo schermo si guasta dopo qualche secondo."
   T_ON2="Per vederlo subito premi Ctrl+Cmd+Q e sblocca lo schermo."
@@ -79,7 +79,7 @@ text_es() {
   T_EXIT="Salir"
   T_LANG="Idioma"
   T_BACK="Para recuperar la pantalla escribe (aunque no veas las letras):"
-  T_HELP="Salida de emergencia: Cmd+Opción+Esc."
+  T_HELP="Salida de emergencia: mantén pulsadas Cmd y Opción durante tres segundos."
   T_ASK="Número e Intro:"
   T_ON1="Activado: la próxima vez que inicies sesión, la pantalla se averiará en unos segundos."
   T_ON2="Para verlo ahora, pulsa Ctrl+Cmd+Q y desbloquea la pantalla."
@@ -98,7 +98,7 @@ text_fr() {
   T_EXIT="Quitter"
   T_LANG="Langue"
   T_BACK="Pour rétablir l'écran, tapez (même sans voir les lettres) :"
-  T_HELP="Sortie de secours : Cmd+Option+Échap."
+  T_HELP="Sortie de secours : maintenez Cmd et Option enfoncées pendant trois secondes."
   T_ASK="Numéro, puis Entrée :"
   T_ON1="Activé : quelques secondes après la prochaine connexion, l'écran tombera en panne."
   T_ON2="Pour le voir tout de suite, faites Ctrl+Cmd+Q et déverrouillez l'écran."
@@ -117,7 +117,7 @@ text_de() {
   T_EXIT="Beenden"
   T_LANG="Sprache"
   T_BACK="Um den Bildschirm zurückzuholen, tippen Sie (auch ohne die Buchstaben zu sehen):"
-  T_HELP="Notausgang: Cmd+Wahltaste+Esc."
+  T_HELP="Notausgang: Cmd und Wahltaste drei Sekunden lang gedrückt halten."
   T_ASK="Nummer, dann Eingabetaste:"
   T_ON1="Eingeschaltet: Wenige Sekunden nach der nächsten Anmeldung geht der Bildschirm kaputt."
   T_ON2="Sofort ansehen: Ctrl+Cmd+Q drücken und den Bildschirm wieder entsperren."
@@ -136,7 +136,7 @@ text_pt() {
   T_EXIT="Sair"
   T_LANG="Idioma"
   T_BACK="Para a tela voltar ao normal, digite (mesmo sem ver as letras):"
-  T_HELP="Saída de emergência: Cmd+Option+Esc."
+  T_HELP="Saída de emergência: mantenha Cmd e Option pressionadas por três segundos."
   T_ASK="Número e Enter:"
   T_ON1="Ativado: alguns segundos depois de você entrar de novo, a tela quebra."
   T_ON2="Para ver agora, pressione Ctrl+Cmd+Q e desbloqueie a tela."
@@ -609,7 +609,7 @@ const KEYS = { 0: 'A', 1: 'S', 2: 'D', 3: 'F', 4: 'H', 5: 'G', 6: 'Z', 7: 'X', 8
   16: 'Y', 17: 'T', 31: 'O', 32: 'U', 34: 'I', 35: 'P', 37: 'L', 38: 'J', 40: 'K', 45: 'N', 46: 'M' };
 
 const director = {
-  windows: [], glitches: [], due: 0, start: 0, frames: 0, typed: '', heard: 0, pointer: null, over: false,
+  windows: [], glitches: [], due: 0, start: 0, frames: 0, typed: '', heard: 0, released: 0, pointer: null, over: false,
 
   breakScreen() {
     const app = $.NSApplication.sharedApplication, screens = ObjC.unwrap($.NSScreen.screens), photos = photograph(screens);
@@ -635,23 +635,25 @@ const director = {
     this.over = false;
     this.frames = 0;
     this.pointer = null;
-    this.start = this.heard = clock();
+    this.start = this.heard = this.released = clock();
     this.stayInFront();
   },
 
   stayInFront() {
     const app = $.NSApplication.sharedApplication;
     if (!app.isActive) app.activateIgnoringOtherApps(true);
-    // No Dock, no menu bar, no Cmd+Tab, no Force Quit window. The emergency exit is in key().
-    if (app.isActive && app.presentationOptions != 362) app.presentationOptions = 362;
+    // No Dock, no menu bar, no Cmd+Tab, no Cmd+H.
+    if (app.isActive && app.presentationOptions != 298) app.presentationOptions = 298;
     if (!this.windows.some(w => w.isKeyWindow)) this.windows[0].makeKeyAndOrderFront(null);
     if (app.isActive) this.heard = clock();
   },
 
   frame() {
-    const t = clock() - this.start;
+    const now = clock(), t = now - this.start, held = Number($.NSEvent.modifierFlags);
+    // Emergency exit: Cmd and Option held down.
+    if (!(held & 1 << 20) || !(held & 1 << 19)) this.released = now;
     // If the keyboard cannot be heard, the exit word would not be either: give up.
-    if (this.over || MODE === 'try' && t > TRIAL_SECONDS || clock() - this.heard > 10) return this.repair();
+    if (this.over || now - this.released > 2.5 || now - this.heard > 10 || MODE === 'try' && t > TRIAL_SECONDS) return this.repair();
     $.CATransaction.begin;
     $.CATransaction.setDisableActions(true);
     for (const g of this.glitches) g.advance(t);
@@ -685,9 +687,7 @@ const director = {
   },
 
   key(event) {
-    const flags = Number(event.modifierFlags), code = Number(event.keyCode);
-    if (code === 53 && flags & 1 << 20 && flags & 1 << 19) this.over = true;        // Cmd+Option+Esc
-    const text = (ObjC.unwrap(event.charactersIgnoringModifiers) || '').toUpperCase();
+    const code = Number(event.keyCode), text = (ObjC.unwrap(event.charactersIgnoringModifiers) || '').toUpperCase();
     this.typed = (this.typed + (/^[A-Z]$/.test(text) ? text : /^[ -~]*$/.test(text) ? '' : KEYS[code] || '')).slice(-12);
     if (EXIT_WORDS.some(w => this.typed.endsWith(w))) this.over = true;
   }
@@ -735,7 +735,8 @@ function run(argv) {
     const waitFile = ObjC.unwrap($.NSHomeDirectory()) + '/Library/Application Support/FakeBrokenScreen/wait';
     if (files.fileExistsAtPath(waitFile)) files.removeItemAtPathError(waitFile, null);     // just turned on
     else director.due = clock() + DELAY_LOGIN;
-    $.NSDistributedNotificationCenter.defaultCenter.addObserverSelectorNameObject(target, 'unlocked:', 'com.apple.screenIsUnlocked', null);
+    $.NSDistributedNotificationCenter.defaultCenter.addObserverSelectorNameObjectSuspensionBehavior(
+      target, 'unlocked:', 'com.apple.screenIsUnlocked', null, 4);      // 4 = at once, even in the background
   } else {
     director.due = clock();
   }
