@@ -70,18 +70,24 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
     init {
         isFocusable = true
         isFocusableInTouchMode = true
-        keepScreenOn = false
-        @Suppress("DEPRECATION")
-        systemUiVisibility = SYSTEM_UI_FLAG_IMMERSIVE_STICKY or SYSTEM_UI_FLAG_FULLSCREEN or SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-            SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or SYSTEM_UI_FLAG_LAYOUT_STABLE
+        hideBars()
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         requestFocus()
+        hideBars()
+    }
+
+    /** No clock, no buttons. Swiping from the top still brings them back for a moment. */
+    private fun hideBars() {
         if (Build.VERSION.SDK_INT >= 30) windowInsetsController?.run {
             systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
             hide(WindowInsets.Type.systemBars())
+        } else {
+            @Suppress("DEPRECATION")
+            systemUiVisibility = SYSTEM_UI_FLAG_IMMERSIVE_STICKY or SYSTEM_UI_FLAG_FULLSCREEN or SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or SYSTEM_UI_FLAG_LAYOUT_STABLE
         }
     }
 
@@ -135,6 +141,8 @@ class GlitchView(context: Context, private val repaired: () -> Unit) : View(cont
 
     /** Small change: one or two areas, the rest stays still. */
     private fun worsen() {
+        // The Home button and other apps can bring the bars back for good.
+        if (Build.VERSION.SDK_INT >= 30 && rootWindowInsets?.isVisible(WindowInsets.Type.statusBars()) == true) hideBars()
         shake = if (random.nextDouble() < 0.3) sign() * S(int(2, 10)) else 0
         patches.random(random).runs = patch()
         if (failed && random.nextDouble() < 0.6) patches.random(random).runs = patch()

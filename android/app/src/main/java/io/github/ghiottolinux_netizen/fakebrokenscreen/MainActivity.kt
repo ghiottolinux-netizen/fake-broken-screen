@@ -32,6 +32,7 @@ class MainActivity : Activity() {
         val codes = Settings.LANGUAGES.keys.toList()
         findViewById<Spinner>(R.id.language).apply {
             adapter = ArrayAdapter(context, R.layout.language, Settings.LANGUAGES.values.toList())
+                .apply { setDropDownViewResource(R.layout.language_choice) }
             setSelection(codes.indexOf(settings.language))
             onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {

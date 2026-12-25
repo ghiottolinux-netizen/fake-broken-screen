@@ -16,6 +16,6 @@
     <string name="go_on">Continue</string>
     <string name="not_now">Not now</string>
     <string name="exit_title">Emergency exit</string>
-    <string name="exit_text">Swipe down from the top of the screen and tap Turn off in the notification called FBS. Or hold the power button and restart the phone in safe mode.</string>
+    <string name="exit_text">Swipe down from the top of the screen twice, open the notification called FBS and tap Turn off. Or hold the power button and restart the phone in safe mode.</string>
     <string name="care">Tell your child straight away that it is not their fault. Do not use it with anyone who has photosensitive epilepsy.</string>
 </resources>

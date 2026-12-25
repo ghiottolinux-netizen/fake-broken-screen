@@ -34,7 +34,7 @@ class GlitchService : Service() {
             val open = when (intent.action) {
                 Intent.ACTION_USER_PRESENT -> true
                 // No lock, or not locked yet: there will be no "user present" message.
-                Intent.ACTION_SCREEN_ON -> !getSystemService(KeyguardManager::class.java).isKeyguardLocked
+                Intent.ACTION_SCREEN_ON -> !locked()
                 else -> false
             }
             if (open) handler.postDelayed(breakLater, DELAY)
@@ -47,6 +47,11 @@ class GlitchService : Service() {
         showNotification()
         when (intent?.action ?: WAIT) {
             WAIT -> listen()
+            BOOT -> {
+                listen()
+                // Android starts apps after the first unlock: that one has already gone by.
+                if (!locked()) handler.postDelayed(breakLater, DELAY)
+            }
             TRY -> {
                 breakScreen()
                 handler.removeCallbacks(endTrial)
@@ -66,9 +71,13 @@ class GlitchService : Service() {
         val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
         filter.addAction(Intent.ACTION_SCREEN_ON)
         filter.addAction(Intent.ACTION_SCREEN_OFF)
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
+        // Only Android can send these messages, but "user present" comes from its lock screen,
+        // which counts as another app: that is why the receiver must be open to other apps.
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_EXPORTED)
         else registerReceiver(receiver, filter)
     }
+
+    private fun locked() = getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
     // ---- the fault
 
@@ -108,19 +117,21 @@ class GlitchService : Service() {
         val texts = Settings.localized(this)
         val off = PendingIntent.getService(this, 0, Intent(this, GlitchService::class.java).setAction(OFF), PendingIntent.FLAG_IMMUTABLE)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.icon_name), NotificationManager.IMPORTANCE_MIN))
-        val notification = Notification.Builder(this, CHANNEL)
+            NotificationChannel(CHANNEL, getString(R.string.icon_name), NotificationManager.IMPORTANCE_LOW))
+        val builder = Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.icon_name))
             .addAction(Notification.Action.Builder(null, texts.getString(R.string.turn_off), off).build())
             .setOngoing(true)
-            .build()
+        if (Build.VERSION.SDK_INT >= 31) builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+        val notification = builder.build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(1, notification)
     }
 
     companion object {
         const val WAIT = "wait"
+        const val BOOT = "boot"
         const val TRY = "try"
         const val OFF = "off"
         private const val CHANNEL = "wait"

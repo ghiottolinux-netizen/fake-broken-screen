@@ -7,7 +7,11 @@ import android.content.Intent
 /** After a restart or an update, goes back to waiting if the fault was on. */
 class StartReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val expected = intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
-        if (expected && Settings(context).on) GlitchService.send(context, GlitchService.WAIT)
+        val action = when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED -> GlitchService.BOOT
+            Intent.ACTION_MY_PACKAGE_REPLACED -> GlitchService.WAIT
+            else -> return
+        }
+        if (Settings(context).on) GlitchService.send(context, action)
     }
 }
