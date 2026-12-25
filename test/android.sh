@@ -1,19 +1,20 @@
 #!/bin/bash
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 PKG=io.github.ghiottolinux_netizen.fakebrokenscreen; O=results
 IMG="system-images;android-35;google_apis;x86_64"
 yes | sdkmanager --install "$IMG" emulator platform-tools > /dev/null 2>&1; echo "sdkmanager $?"
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force | tail -1
 emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > $O/emulator.log 2>&1 &
-aspetta(){ adb wait-for-device; for i in $(seq 1 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 12; }
+aspetta(){ timeout 240 adb wait-for-device || { echo "emulatore assente"; tail -5 $O/emulator.log; exit 1; }; for i in $(seq 1 150); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 12; }
 aspetta; adb shell getprop ro.build.version.release
 adb shell settings put global window_animation_scale 0; adb shell settings put system screen_off_timeout 600000
 # firma provvisoria, solo per la prova
 keytool -genkeypair -keystore t.jks -storepass prova1 -keypass prova1 -alias t -keyalg RSA -validity 100 -dname CN=t > /dev/null 2>&1
 BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); cp $O/app-release-unsigned.apk t.apk; $BT/apksigner sign --ks t.jks --ks-pass pass:prova1 t.apk; ls -la t.apk
 adb install t.apk
-foto(){ adb exec-out screencap -p > $O/$1.png; }
-punto(){ adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1; python3 - "$1" <<'PY'
+foto(){ timeout 30 adb exec-out screencap -p > $O/$1.png; }
+punto(){ rm -f u.xml; timeout 40 adb shell uiautomator dump /sdcard/u.xml > /dev/null 2>&1; adb pull /sdcard/u.xml u.xml > /dev/null 2>&1; python3 - "$1" <<'PY'
 import re,sys; s=open('u.xml',encoding='utf8').read(); m=re.search(r'<node[^>]*(?:resource-id="[^"]*/%s"|text="%s")[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"'%(sys.argv[1],sys.argv[1]),s)
 print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2) if m else print("ASSENTE")
 PY

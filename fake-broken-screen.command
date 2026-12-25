@@ -251,6 +251,7 @@ exit
 __PROGRAM__
 ObjC.import('Cocoa');
 ObjC.import('QuartzCore');
+ObjC.import('stdlib');      // for exit
 
 // ------------------------------------------------------------------ settings
 
