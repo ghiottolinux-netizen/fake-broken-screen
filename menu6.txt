@@ -1,0 +1,23 @@
+[3J[H[2J
+  FAKE BROKEN SCREEN 1.0
+
+  1 = English
+  2 = Italiano
+  3 = Español
+  4 = Français
+  5 = Deutsch
+  6 = Português
+
+  1-6, Enter = English: [3J[H[2J
+  TELA QUEBRADA
+
+  1 = Testar        dura 45 segundos e termina sozinho
+  2 = Ativar        a tela quebra toda vez que você entra ou a desbloqueia
+  3 = Desativar     para e remove tudo
+  4 = Sair
+  5 = Idioma
+
+  Para a tela voltar ao normal, digite (mesmo sem ver as letras):  conserta
+  Saída de emergência: mantenha Cmd e Option pressionadas por três segundos.
+
+  Número e Enter: 

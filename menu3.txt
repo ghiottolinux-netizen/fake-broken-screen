@@ -1,0 +1,23 @@
+[3J[H[2J
+  FAKE BROKEN SCREEN 1.0
+
+  1 = English
+  2 = Italiano
+  3 = Español
+  4 = Français
+  5 = Deutsch
+  6 = Português
+
+  1-6, Enter = English: [3J[H[2J
+  PANTALLA AVERIADA
+
+  1 = Probar        dura 45 segundos y termina sola
+  2 = Activar       la pantalla se avería cada vez que inicias sesión o la desbloqueas
+  3 = Desactivar    lo detiene y lo borra todo
+  4 = Salir
+  5 = Idioma
+
+  Para recuperar la pantalla escribe (aunque no veas las letras):  repara
+  Salida de emergencia: mantén pulsadas Cmd y Opción durante tres segundos.
+
+  Número e Intro: 

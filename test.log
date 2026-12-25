@@ -1,0 +1,56 @@
+-rw-r--r--@ 1 runner  staff  30613 Dec 25 02:05 /Users/runner/Downloads/fake-broken-screen.command
+	com.apple.quarantine	   21 
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+      Chipset Model: Apple Paravirtualized Graphics Device
+          Resolution: 1920 x 1080 (1080p FHD - Full High Definition)
+bash 3.2.57(1)-release, x86_64
+== prova
+attivo: 1
+  9.2 214876 osascript -l JavaScript /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.k3IKge944o/program.js try
+== parola
+dopo parola sbagliata: 1
+dopo la parola: 0
+codice 0
+== uscita di emergenza
+attivo: 1
+tasti tenuti troppo poco: 1
+tasti tenuti tre secondi: 0
+codice 0
+== altri tasti, clic, e fine da sola
+attivo: 1
+codice 0
+durata 47 s
+== solo lo sfondo (senza permesso di registrare lo schermo)
+2
+codice 0
+== attiva
+codice 0
+	state = running
+	pid = 3078
+	last exit code = (never exited)
+	pid-local endpoints = {
+	job state = running
+in attesa: 1
+total 48
+drwxr-xr-x   3 runner  staff     96 Dec 25 02:07 .
+drwxr-xr-x  34 runner  staff   1088 Dec 25 02:07 ..
+-rw-r--r--   1 runner  staff  20868 Dec 25 02:07 program.js
+ancora in attesa: 1
+== all'accesso
+== lasciato acceso
+  1.5 207796   00:48 /usr/bin/osascript -l JavaScript /Users
+  7.3 209112   01:18 /usr/bin/osascript -l JavaScript /Users
+  2.0 209336   01:48 /usr/bin/osascript -l JavaScript /Users
+ancora in attesa: 1
+  0.3 212868 /usr/bin/osascript -l JavaScript /Users/runner/
+== video
+-rw-r--r--  1 runner  staff  89517867 Dec 25 02:10 /tmp/v.mov
+avconvert completed with error:0.
+
+ancora in attesa: 1
+== attiva due volte dal menu, poi disattiva
+in attesa: 1
+processi: 0
+(niente = pulito)

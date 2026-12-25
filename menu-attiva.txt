@@ -1,0 +1,57 @@
+[3J[H[2J
+  FAKE BROKEN SCREEN 1.0
+
+  1 = English
+  2 = Italiano
+  3 = Español
+  4 = Français
+  5 = Deutsch
+  6 = Português
+
+  1-6, Enter = English: [3J[H[2J
+  SCHERMO GUASTO
+
+  1 = Prova         dura 45 secondi, poi si chiude da sola
+  2 = Attiva        lo schermo si guasta ogni volta che accedi o lo sblocchi
+  3 = Disattiva     spegne e cancella tutto
+  4 = Esci
+  5 = Lingua
+
+  Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):  ripara
+  Uscita di emergenza: tieni premuti Cmd e Opzione per tre secondi.
+
+  Numero e Invio: 
+  Attivato: dal prossimo accesso lo schermo si guasta dopo qualche secondo.
+  Per vederlo subito premi Ctrl+Cmd+Q e sblocca lo schermo.
+  Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):  ripara
+
+  Premi Invio per continuare. [3J[H[2J
+  SCHERMO GUASTO
+
+  1 = Prova         dura 45 secondi, poi si chiude da sola
+  2 = Attiva        lo schermo si guasta ogni volta che accedi o lo sblocchi
+  3 = Disattiva     spegne e cancella tutto
+  4 = Esci
+  5 = Lingua
+
+  Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):  ripara
+  Uscita di emergenza: tieni premuti Cmd e Opzione per tre secondi.
+
+  Numero e Invio: 
+  Attivato: dal prossimo accesso lo schermo si guasta dopo qualche secondo.
+  Per vederlo subito premi Ctrl+Cmd+Q e sblocca lo schermo.
+  Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):  ripara
+
+  Premi Invio per continuare. [3J[H[2J
+  SCHERMO GUASTO
+
+  1 = Prova         dura 45 secondi, poi si chiude da sola
+  2 = Attiva        lo schermo si guasta ogni volta che accedi o lo sblocchi
+  3 = Disattiva     spegne e cancella tutto
+  4 = Esci
+  5 = Lingua
+
+  Per far tornare normale lo schermo scrivi (anche se non vedi le lettere):  ripara
+  Uscita di emergenza: tieni premuti Cmd e Opzione per tre secondi.
+
+  Numero e Invio: 
