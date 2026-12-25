@@ -27,8 +27,9 @@ tocca(){ local p i; for i in $(seq 1 ${2:-3}); do p=$(punto "$1"); [ "$p" != ASS
 guasto(){ adb shell dumpsys window windows | tr -d '\r' | awk -v p="$PKG" '/Window #/{w=index($0,p"}")>0} w&&/ty=(APPLICATION_OVERLAY|2038)/{n++} END{print n+0}'; }
 atteso(){ local g i; for i in $(seq 1 ${3:-1}); do g=$(guasto); [ "$g" = "$1" ] && break; sleep 1; done; [ "$g" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $g)"; }   # atteso <0|1> <che cosa> [secondi di pazienza]
 servizio(){ local s=$(adb shell dumpsys activity services $PKG | grep -c "isForeground=true"); [ "$s" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $s)"; }
-volume(){ adb emu event send EV_KEY:KEY_VOLUMEDOWN:1 EV_SYN:0:0 > /dev/null; sleep $1; adb emu event send EV_KEY:KEY_VOLUMEDOWN:0 EV_SYN:0:0 > /dev/null; sleep 1; }   # tiene premuto il tasto del volume
+volume(){ adb shell "sendevent $TASTI 1 114 1; sendevent $TASTI 0 0 0; sleep $1; sendevent $TASTI 1 114 0; sendevent $TASTI 0 0 0"; }   # tiene premuto il tasto del volume
 angoli(){ adb shell "input tap 120 330; input tap 960 330; input tap 960 2150; input tap 120 2150"; sleep 1; }
 apri(){ adb shell am start -W -n $PKG/.MainActivity > /dev/null 2>&1; sleep 2; }
 blocca(){ adb shell input keyevent HOME; adb shell input keyevent SLEEP; sleep 2; adb shell input keyevent WAKEUP; sleep 1; }
 sblocca(){ adb shell wm dismiss-keyguard; sleep 1.5; adb shell input text 1234; adb shell input keyevent ENTER; }
+adb root > /dev/null; sleep 3; adb wait-for-device; TASTI=$(adb shell getevent -lp 2>/dev/null | tr -d '\r' | awk '/add device/{d=$4} /VOLUMEDOWN/&&!f{print d; f=1}')
