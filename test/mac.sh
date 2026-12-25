@@ -6,6 +6,12 @@ vivi(){ pgrep -f "program.js $1" | wc -l | tr -d ' '; }
 echo "bash $BASH_VERSION, $(uname -m)"
 echo "== menu"; for n in 1 2 3 4 5 6; do printf "$n\n4\n" | TERM=xterm bash $F 2>&1 | grep -aE "^  1 = |^  [A-ZÉ ]+$" | tail -2; done; echo "Invio:"; printf "\n4\n" | TERM=xterm bash $F 2>&1 | tail -4
 foto 00-prima
+echo "== traccia"; sed '1,/^__PROGRAM__$/d' $F > trace.js; cat >> trace.js <<'JS'
+{ let n = 0; const wrap = (name, f) => function (...a) { if (n++ < 400) console.log('> ' + name); const r = f.apply(this, a); if (n < 400) console.log('< ' + name); return r; };
+  for (const [o, p] of [[director, 'd.'], [Glitch.prototype, 'g.']]) for (const k of Object.getOwnPropertyNames(o)) if (typeof o[k] === 'function' && !['constructor', 'S', 'piece'].includes(k)) o[k] = wrap(p + k, o[k]);
+  draw = wrap('draw', draw); filtered = wrap('filtered', filtered); fromCore = wrap('fromCore', fromCore); cover = wrap('cover', cover); photograph = wrap('photograph', photograph); createPointer = wrap('createPointer', createPointer); }
+JS
+osascript -l JavaScript trace.js try > $O/trace.log 2>&1 & T=$!; sleep 13; foto 00-traccia; kill $T 2>/dev/null; wait $T; echo "codice $?"; tail -12 $O/trace.log
 echo "== prova"; bash $F try > $O/try.log 2>&1 & P=$!; sleep 3; foto 01; sleep 2.5; foto 02; sleep 6; foto 03; sleep 4; foto 04; echo "attivo: $(vivi try)"; ps -axo pcpu,rss,command | grep "[p]rogram.js" | head -2
 echo "== parola"; scrivi "riparo"; sleep 1; echo "dopo parola sbagliata: $(vivi try)"; scrivi "ripara"; sleep 2; echo "dopo la parola: $(vivi try)"; wait $P; echo "codice $?"; cat $O/try.log; foto 05-dopo
 echo "== uscita di emergenza"; bash $F try > $O/try2.log 2>&1 & P=$!; sleep 9; echo "attivo: $(vivi try)"; osascript -e 'tell application "System Events" to key code 53 using {command down, option down}'; sleep 2; echo "dopo Cmd+Opzione+Esc: $(vivi try)"; cat $O/try2.log

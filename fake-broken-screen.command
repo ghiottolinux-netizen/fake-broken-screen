@@ -289,9 +289,8 @@ function draw(w, h, pixels, paint) {
     null, Math.round(w * pixels), Math.round(h * pixels), 8, 4, true, false, $.NSDeviceRGBColorSpace, 0, 0);
   rep.size = $.NSMakeSize(w, h);
   $.NSGraphicsContext.saveGraphicsState;
-  $.NSGraphicsContext.currentContext = $.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep);
+  $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));
   paint();
-  $.NSGraphicsContext.currentContext.flushGraphics;
   $.NSGraphicsContext.restoreGraphicsState;
   const image = $.NSImage.alloc.initWithSize($.NSMakeSize(w, h));
   image.addRepresentation(rep);
