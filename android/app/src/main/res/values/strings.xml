@@ -12,7 +12,7 @@
     <string name="state_on">It is on: the screen breaks a few seconds after every unlock. To see it now, lock the phone and unlock it.</string>
     <string name="state_off">It is off.</string>
     <string name="permission_title">One permission is needed</string>
-    <string name="permission_text">To cover the screen, this app must be allowed to display over other apps. On the next page find this app and switch it on.\n\nIf Android says that the setting is restricted, open the App info page of this app, tap the three dots at the top right and choose Allow restricted settings.</string>
+    <string name="permission_text">To cover the screen, this app must be allowed to display over other apps. On the next page find Fake Broken Screen, switch it on and come back here.\n\nIf Android says that the setting is restricted, open the App info page of this app, tap the three dots at the top right and choose Allow restricted settings.</string>
     <string name="go_on">Continue</string>
     <string name="not_now">Not now</string>
     <string name="exit_title">Emergency exit</string>

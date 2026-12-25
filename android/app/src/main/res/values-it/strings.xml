@@ -10,7 +10,7 @@
     <string name="state_on">È attivo: lo schermo si guasta qualche secondo dopo ogni sblocco. Per vederlo subito, blocca il telefono e sbloccalo.</string>
     <string name="state_off">Non è attivo.</string>
     <string name="permission_title">Serve un permesso</string>
-    <string name="permission_text">Per coprire lo schermo, questa app deve potersi mostrare sopra le altre. Nella prossima pagina trova questa app e attivala.\n\nSe Android dice che l\'impostazione è limitata, apri la pagina Informazioni app di questa app, tocca i tre puntini in alto a destra e scegli Consenti impostazioni limitate.</string>
+    <string name="permission_text">Per coprire lo schermo, questa app deve potersi mostrare sopra le altre. Nella prossima pagina trova Fake Broken Screen, attivala e torna qui.\n\nSe Android dice che l\'impostazione è limitata, apri la pagina Informazioni app di questa app, tocca i tre puntini in alto a destra e scegli Consenti impostazioni limitate.</string>
     <string name="go_on">Continua</string>
     <string name="not_now">Non ora</string>
     <string name="exit_title">Uscita di emergenza</string>

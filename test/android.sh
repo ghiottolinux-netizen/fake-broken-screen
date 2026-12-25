@@ -25,7 +25,7 @@ for n in re.findall(r'<node[^>]*>',s):
 else: print("ASSENTE")
 PY
 }
-tocca(){ local p=$(punto "$1"); echo "   tocco $1: $p"; [ "$p" != ASSENTE ] && adb shell input tap $p; }
+tocca(){ local p i; for i in $(seq 1 ${2:-3}); do p=$(punto "$1"); [ "$p" != ASSENTE ] && break; sleep 1; done; echo "   tocco $1: $p"; [ "$p" != ASSENTE ] && adb shell input tap $p; }
 guasto(){ adb shell dumpsys window windows | tr -d '\r' | awk -v p="$PKG" '/Window #/{w=index($0,p"}")>0} w&&/ty=APPLICATION_OVERLAY/{n++} END{print n+0}'; }
 atteso(){ local g=$(guasto); [ "$g" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $g)"; }
 servizio(){ local s=$(adb shell dumpsys activity services $PKG | grep -c "isForeground=true"); [ "$s" = "$1" ] && echo "OK   $2" || echo "NO   $2 (atteso $1, trovato $s)"; }
@@ -35,17 +35,17 @@ blocca(){ adb shell input keyevent HOME; adb shell input keyevent SLEEP; sleep 2
 sblocca(){ adb shell wm dismiss-keyguard; sleep 1.5; adb shell input text 1234; adb shell input keyevent ENTER; }
 adb logcat -c
 echo "== schermata"; apri; foto 01-inglese; tocca language; sleep 1; foto 02-lingue; tocca Italiano; sleep 2; foto 03-italiano
-echo "== prima prova: chiede il permesso"; tocca try_it; sleep 1; foto 04-permesso; tocca Continua; sleep 4; foto 05-impostazioni; tocca "Allow display over other apps" || tocca "Permit drawing over other apps"; sleep 1; foto 06-permesso-dato; adb shell input keyevent BACK; sleep 1.5
-atteso 1 "dato il permesso, la prova parte da sola"; sleep 3; foto 07-prova; tocca "Got it"; sleep 1; angoli; atteso 0 "i quattro angoli la chiudono"
+echo "== prima prova: chiede il permesso"; tocca try_it; sleep 1; foto 04-permesso; tocca Continua; sleep 4; foto 05-impostazioni; [ $API -ge 30 ] && { tocca "Fake Broken Screen"; sleep 2; }; tocca "Allow display over other apps"; sleep 1; foto 06-permesso-dato; for i in 1 2 3; do adb shell dumpsys activity activities | grep -iE "ResumedActivity" | grep -q $PKG && break; adb shell input keyevent BACK; sleep 1.5; done; echo "   indietro: $i"
+atteso 1 "dato il permesso, la prova parte da sola"; sleep 3; foto 07-prova; tocca "Got it" 1; sleep 1; angoli; atteso 0 "i quattro angoli la chiudono"
 echo "== seconda prova"; apri; tocca try_it; T=$(date +%s); adb shell input keyevent HOME; sleep 0.4; foto 08-prova-1; sleep 3.6; foto 09-prova-5; sleep 5; foto 10-prova-10; atteso 1 "attiva"
 adb shell input tap 960 330; adb shell input tap 120 330; adb shell input tap 960 2150; adb shell input tap 120 2150; sleep 0.5; atteso 1 "angoli nell'ordine sbagliato: resta"
 for k in HOME BACK APP_SWITCH VOLUME_UP; do adb shell input keyevent $k; done; adb shell input tap 540 1200; adb shell input swipe 540 2390 540 1200 150; sleep 2.5; foto 11-tasti; atteso 1 "tasti e gesti: resta"
 sleep $(( 33 - $(date +%s) + T )); atteso 0 "dopo 30 secondi finisce da sola"; servizio 0 "e il servizio si spegne"
-echo "== attiva"; adb shell input keyevent HOME; apri; tocca turn; sleep 2; foto 12-notifiche; tocca Allow; sleep 1; foto 13-attivo; servizio 1 "servizio in attesa"; atteso 0 "schermo ancora normale"
+echo "== attiva"; adb shell input keyevent HOME; apri; tocca turn; sleep 2; foto 12-notifiche; [ $API -ge 33 ] && tocca Allow; sleep 1; foto 13-attivo; servizio 1 "servizio in attesa"; atteso 0 "schermo ancora normale"
 adb shell locksettings set-pin 1234 | tail -1; blocca; sleep 5; atteso 0 "acceso ma bloccato: niente"; foto 14-bloccato; sblocca; sleep 0.7; atteso 0 "appena sbloccato: normale"; sleep 5; atteso 1 "qualche secondo dopo lo sblocco: guasto"; sleep 5; foto 15-sbloccato
 blocca; sblocca; sleep 2; atteso 1 "bloccato e sbloccato di nuovo: ancora guasto"; angoli; atteso 0 "quattro angoli: normale"; sleep 6; atteso 0 "resta normale fino al prossimo sblocco"; servizio 1 "ma il servizio aspetta ancora"
 echo "== uscita di emergenza dalla notifica"; blocca; sblocca; sleep 8; atteso 1 "guasto"; adb shell input swipe 540 3 540 1500 200; sleep 1; foto 16-uno-scorrimento; adb shell input swipe 540 3 540 1500 200; sleep 2; foto 17-due-scorrimenti
-tocca Disattiva || { tocca FBS; sleep 1.5; foto 18-notifica-aperta; tocca Disattiva; }; sleep 1.5; atteso 0 "la notifica lo spegne"; servizio 0 "servizio spento"; adb shell cmd statusbar collapse; foto 19-dopo
+tocca Disattiva 1 || { tocca FBS; sleep 1.5; foto 18-notifica-aperta; tocca Disattiva; }; sleep 1.5; atteso 0 "la notifica lo spegne"; servizio 0 "servizio spento"; adb shell cmd statusbar collapse; foto 19-dopo
 echo "== riavvio"; apri; tocca turn; sleep 1; servizio 1 "attivo"; adb reboot; sleep 8; aspetta 45; atteso 0 "riavviato e bloccato: niente"; sblocca; sleep 25; atteso 1 "dopo il primo sblocco: guasto"; foto 20-riavvio; angoli; atteso 0 "quattro angoli: normale"
 echo "== disattiva"; apri; tocca turn; sleep 1; servizio 0 "servizio spento"; foto 21-spento; blocca; sblocca; sleep 6; atteso 0 "dopo lo sblocco: normale"
 echo "== errori"; adb logcat -d | grep -E "FATAL|AndroidRuntime: (java|Caused|Process)|WindowManager.*$PKG.*(denied|Permission)" | head -30; echo "(niente = pulito)"

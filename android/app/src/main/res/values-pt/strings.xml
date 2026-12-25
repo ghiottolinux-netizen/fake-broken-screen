@@ -10,7 +10,7 @@
     <string name="state_on">Está ativado: a tela quebra alguns segundos depois de cada desbloqueio. Para ver agora, bloqueie o celular e desbloqueie.</string>
     <string name="state_off">Está desativado.</string>
     <string name="permission_title">É preciso uma permissão</string>
-    <string name="permission_text">Para cobrir a tela, este app precisa poder aparecer sobre outros apps. Na próxima página encontre este app e ative-o.\n\nSe o Android disser que a configuração é restrita, abra a página Informações do app deste app, toque nos três pontos no canto superior direito e escolha Permitir configurações restritas.</string>
+    <string name="permission_text">Para cobrir a tela, este app precisa poder aparecer sobre outros apps. Na próxima página encontre Fake Broken Screen, ative-o e volte aqui.\n\nSe o Android disser que a configuração é restrita, abra a página Informações do app deste app, toque nos três pontos no canto superior direito e escolha Permitir configurações restritas.</string>
     <string name="go_on">Continuar</string>
     <string name="not_now">Agora não</string>
     <string name="exit_title">Saída de emergência</string>
